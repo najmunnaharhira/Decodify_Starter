@@ -6,7 +6,8 @@ A starter 2D platformer transformed into a cyber adventure with two new stages, 
 
 ## Submission checklist
 - Project title and summary.
-- Source repository link (development branch until verified).
+- Source repository: https://github.com/najmunnaharhira/Decodify_Starter (main).
+- Public demo: https://najmunnaharhira.github.io/Decodify_Starter/ . Confirm latest successful deployment.
 - Presentation slides.
 - Optional verified live project URL.
 - Actual gameplay demo video, maximum 3 minutes (target 2:50).
@@ -23,3 +24,6 @@ A starter 2D platformer transformed into a cyber adventure with two new stages, 
 2:00–2:35 live AI and offline fallback if verified.
 2:35–2:50 value, repository and closing.
 Use real gameplay footage; do not present mockups as a working game.
+
+## Recorded gameplay evidence
+The Record Decodify gameplay workflow records real keyboard-driven browser footage with explanatory captions, using the offline-safe build. It is a feature tour, not a full playthrough or proof of live AI. Review the MP4 artifact, duration and visible content before submission. Record live Gemini separately with the team's private gateway, then edit into a maximum 3-minute final video. Browser recording does not capture audio narration.

@@ -14,8 +14,7 @@ export function sceneExit(scene: Phaser.Scene, key: string, data?: object): void
   transitioning.add(scene);
   scene.events.once('shutdown', () => transitioning.delete(scene));
   const camera = scene.cameras.main;
-  // Force an outgoing fade even if the entry fade is still running.
-  // Use a scene-clock fallback so navigation is never dependent on rendering an effect.
+  // Use the scene clock as a fallback if the entrance fade is still active.
   let completed = false;
   const finish = () => {
     if (completed || !scene.sys.isActive()) return;
@@ -24,7 +23,7 @@ export function sceneExit(scene: Phaser.Scene, key: string, data?: object): void
     scene.scene.start(key, data);
   };
   camera.once('camerafadeoutcomplete', finish);
-  camera.fadeOut(140, 7, 15, 27, true);
+  camera.fadeOut(140, 7, 15, 27);
   scene.time.delayedCall(200, finish);
 }
 
