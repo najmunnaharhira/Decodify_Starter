@@ -15,6 +15,10 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 - For local AI setup see [docs/AI.md](docs/AI.md). Do not expose real provider credentials in a browser bundle; use a trusted server-side proxy for any public deployment.
 - Verification pending: run `npm run check`, play all four stages, and test the new NPCs with the gateway enabled and disabled before submission.
 
+## Code Catalysts update
+
+Original procedural hero, Sentinel and circuit tiles; cyber skyline; air boost (second jump); synthesized sound (M or HUD toggle); persistent signal counter; retry score rollback. AI is opt-in: set VITE_AI_ENABLED=true in .env.local and configure a trusted gateway. No external assets added. Verification is pending; see [submission checklist](docs/CODE_CATALYSTS_SUBMISSION.md) and [Actions](https://github.com/najmunnaharhira/Decodify_Starter/actions).
+
 ## Prerequisites and quickstart
 
 Install **Node 22.12+ LTS** before the hackathon starts (`node -v` to verify).

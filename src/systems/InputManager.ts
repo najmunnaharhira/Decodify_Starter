@@ -43,6 +43,7 @@ class InputManager {
 
   private onBlur = (): void => {
     this.held.clear();
+    this.jumpQueued = false;
     this.touch.left = this.touch.right = this.touch.jump = false;
   };
 
