@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { reducedMotion, sceneEnter, sceneExit } from '@/core/motion';
 import { DEPTH, GAME, SCENES } from '@/config/game';
 import { bus } from '@/core/EventBus';
 import { getLevel, nextLevel } from '@/levels/worlds';
@@ -17,6 +18,7 @@ export class ResultScene extends Phaser.Scene {
 
   create(data: RunResult): void {
     this.result = data;
+    sceneEnter(this);
     const complete = data.outcome === 'complete';
     const level = getLevel(data.levelId);
     const next = nextLevel(data.levelId);
@@ -27,7 +29,7 @@ export class ResultScene extends Phaser.Scene {
       .setOrigin(0)
       .setDepth(DEPTH.background);
 
-    this.add
+    const headline = this.add
       .text(GAME.WIDTH / 2, 118, complete ? (next ? 'LEVEL COMPLETE' : 'SYSTEM RESTORED') : 'GAME OVER', {
         fontFamily: GAME.FONT,
         fontSize: '54px',
@@ -38,6 +40,18 @@ export class ResultScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setDepth(DEPTH.overlay);
+
+    if (!reducedMotion()) {
+      headline.setAlpha(0).setY(100);
+      this.tweens.add({ targets: headline, alpha: 1, y: 118, duration: 420, ease: 'Back.easeOut' });
+      if (complete) {
+        for (let i = 0; i < 24; i++) {
+          const x = 40 + ((i * 137) % 880);
+          const piece = this.add.rectangle(x, -12 - i * 6, 4, 8, [0x7ef2d0, 0xffd166, 0x63e6f5][i % 3], 0.8).setDepth(DEPTH.overlay - 1);
+          this.tweens.add({ targets: piece, y: GAME.HEIGHT + 20, angle: 180, alpha: 0, duration: 1300 + i * 35, onComplete: () => piece.destroy() });
+        }
+      }
+    }
 
     this.add
       .text(GAME.WIDTH / 2, 172, level?.name ?? data.levelId, {
@@ -119,17 +133,17 @@ export class ResultScene extends Phaser.Scene {
 
   private startNext(levelId: string): void {
     gameState.startLevel(levelId);
-    this.scene.start(SCENES.GAME, { levelId });
+    sceneExit(this, SCENES.GAME, { levelId });
   }
 
   private retry(): void {
     gameState.startRun(this.result.levelId);
-    this.scene.start(SCENES.GAME, { levelId: this.result.levelId });
+    sceneExit(this, SCENES.GAME, { levelId: this.result.levelId });
   }
 
   private toSelect(): void {
     bus.emit('toast', { text: '' });
     gameState.reset();
-    this.scene.start(SCENES.LEVEL_SELECT);
+    sceneExit(this, SCENES.LEVEL_SELECT);
   }
 }

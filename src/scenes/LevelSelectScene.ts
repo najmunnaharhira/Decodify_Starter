@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { reducedMotion, sceneEnter, sceneExit } from '@/core/motion';
 import { GAME, SCENES } from '@/config/game';
 import { resolveTheme } from '@/config/theme';
 import { createBackground } from '@/core/background';
@@ -29,6 +30,7 @@ export class LevelSelectScene extends Phaser.Scene {
   create(): void {
     this.cards = [];
     this.selected = 0;
+    sceneEnter(this);
     const theme = resolveTheme('network');
     createBackground(this, theme, GAME.WIDTH);
 
@@ -158,6 +160,10 @@ export class LevelSelectScene extends Phaser.Scene {
     });
 
     this.cards.push({ level, container, frame, locked: !unlocked });
+    if (!reducedMotion()) {
+      container.setAlpha(0.15).setY(y + 12);
+      this.tweens.add({ targets: container, alpha: 1, y, duration: 260, delay: localIndex * 45, ease: 'Cubic.easeOut' });
+    }
   }
 
   private select(index: number): void {
@@ -167,6 +173,7 @@ export class LevelSelectScene extends Phaser.Scene {
       const active = i === this.selected;
       card.frame.setStrokeStyle(active ? 3 : 2, active ? 0xffd166 : 0xffffff, active ? 0.95 : 0.2);
       card.frame.setFillStyle(active ? 0x1f2d40 : 0x16202e, 0.94);
+      if (!reducedMotion()) this.tweens.add({ targets: card.frame, scaleX: active ? 1.025 : 1, scaleY: active ? 1.025 : 1, duration: 140 });
     });
   }
 
@@ -179,11 +186,11 @@ export class LevelSelectScene extends Phaser.Scene {
     if (!card) return;
 
     if (card.locked) {
-      this.cameras.main.shake(120, 0.004);
+      if (!reducedMotion()) this.cameras.main.shake(120, 0.004);
       return;
     }
 
     gameState.startRun(card.level.id);
-    this.scene.start(SCENES.GAME, { levelId: card.level.id });
+    sceneExit(this, SCENES.GAME, { levelId: card.level.id });
   }
 }

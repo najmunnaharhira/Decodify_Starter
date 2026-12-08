@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { reducedMotion, sceneEnter, sceneExit } from '@/core/motion';
 import { sound } from '@/systems/Sound';
 import { GAME, SCENES } from '@/config/game';
 import { loadTuningOverrides } from '@/config/physics';
@@ -83,6 +84,7 @@ export class TitleScene extends Phaser.Scene {
 
   create(): void {
     this.resetArmed = false;
+    sceneEnter(this);
     const theme = resolveTheme('network');
     createBackground(this, theme, GAME.WIDTH);
 
@@ -91,9 +93,9 @@ export class TitleScene extends Phaser.Scene {
     this.add.rectangle(centerX, 270, 710, 460, 0x081525, 0.72).setStrokeStyle(2, 0x50cbe3, 0.6);
     this.add.text(centerX, 64, 'CODE CATALYSTS  /  MISSION 01', { fontFamily: GAME.MONO, fontSize: '15px', color: '#79e5ed' }).setOrigin(0.5);
     const ring = this.add.circle(centerX, 295, 72, 0x0b273e, 0.8).setStrokeStyle(3, 0x57dbef, 0.7);
-    this.tweens.add({ targets: ring, scale: 1.12, alpha: 0.55, duration: 1200, yoyo: true, repeat: -1 });
+    if (!reducedMotion()) this.tweens.add({ targets: ring, scale: 1.12, alpha: 0.55, duration: 1200, yoyo: true, repeat: -1 });
 
-    this.add
+    const title = this.add
       .text(centerX, 150, 'DECODIFY', {
         fontFamily: GAME.FONT,
         fontSize: '72px',
@@ -104,6 +106,12 @@ export class TitleScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setShadow(0, 6, '#00000055', 12);
+    if (!reducedMotion()) {
+      title.setAlpha(0).setY(130);
+      this.tweens.add({ targets: title, alpha: 1, y: 150, duration: 430, ease: 'Cubic.easeOut' });
+      const scan = this.add.rectangle(centerX, 88, 680, 2, 0x67e8f9, 0.28);
+      this.tweens.add({ targets: scan, y: 470, duration: 3800, repeat: -1, ease: 'Linear' });
+    }
 
     this.add
       .text(centerX, 214, 'THE GLITCH PROTOCOL  /  RESTORE THE SIGNAL', {
@@ -115,7 +123,7 @@ export class TitleScene extends Phaser.Scene {
 
     const hero = this.add.sprite(centerX, 300, PLAYER_SPEC.texture, 0).setScale(3);
     hero.play('player-run');
-    this.tweens.add({
+    if (!reducedMotion()) this.tweens.add({
       targets: hero,
       y: 284,
       duration: 420,
@@ -124,7 +132,8 @@ export class TitleScene extends Phaser.Scene {
       ease: 'Sine.easeInOut',
     });
 
-    this.add.rectangle(centerX, 392, 340, 54, 0x14566d, 0.95).setStrokeStyle(2, 0x80f2e7);
+    const playFrame = this.add.rectangle(centerX, 392, 340, 54, 0x14566d, 0.95).setStrokeStyle(2, 0x80f2e7);
+    if (!reducedMotion()) this.tweens.add({ targets: playFrame, alpha: 0.72, duration: 1000, yoyo: true, repeat: -1 });
     this.add
       .text(centerX, 392, mobile ? 'TAP TO PLAY' : 'ENTER / TAP TO PLAY', {
         fontFamily: GAME.FONT,
@@ -163,7 +172,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private play(): void {
-    this.scene.start(SCENES.LEVEL_SELECT);
+    sceneExit(this, SCENES.LEVEL_SELECT);
   }
 
   private resetProgress(): void {

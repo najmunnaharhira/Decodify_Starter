@@ -17,6 +17,8 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 
 ## Code Catalysts update
 
+Motion polish: scene fades, title reveal and scanline, animated level cards, drifting clouds and digital motes, player afterimages, boost rings, floating points and victory confetti. Cosmetic effects respect the OS reduced-motion preference where implemented, and never alter player collision bodies.
+
 Mobile polish: portrait guidance, centered aspect-ratio game area, fullscreen toggle (where supported), stronger touch controls, larger camera view, device-aware instructions and touch-accessible judge mode. Mobile and desktop browser regression checks are provided. Rotate to landscape for the largest gameplay view.
 
 **Public demo deployment:** GitHub Pages workflow builds with AI disabled and publishes only `dist/`. See [Pages settings](https://github.com/najmunnaharhira/Decodify_Starter/settings/pages) to select GitHub Actions if automatic enablement is denied. The site URL must be confirmed after successful deployment. Live Gemini verification remains separate and uses a private local gateway.

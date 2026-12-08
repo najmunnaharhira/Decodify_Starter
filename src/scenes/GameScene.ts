@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { floatText, reducedMotion, shockRing } from '@/core/motion';
 import { requestGuide } from '@/ai/guide';
 import { aiEnabled } from '@/ai/client';
 import { sound } from '@/systems/Sound';
@@ -54,6 +55,7 @@ export class GameScene extends Phaser.Scene {
   private guideRequested = new WeakMap<Npc, { pending: boolean; count: number; coins: number; lives: number; at: number }>();
   private sceneRun = 0;
   private nextGateHintAt = 0;
+  private nextTrailAt = 0;
   private tuning?: TuningPanel;
   /** Last-seen platform positions, so we can compute their per-frame motion. */
   private platformPrev = new Map<MovingPlatform, { x: number; y: number }>();
@@ -77,6 +79,7 @@ export class GameScene extends Phaser.Scene {
     this.guideRequested = new WeakMap();
     this.sceneRun += 1;
     this.nextGateHintAt = 0;
+    this.nextTrailAt = 0;
     gameState.startLevel(def.id);
     input.clearTransient();
 
@@ -137,6 +140,11 @@ export class GameScene extends Phaser.Scene {
 
     this.player.update(time, delta);
     this.carryRiders();
+    if (!reducedMotion() && time >= this.nextTrailAt && Math.abs(this.player.body.velocity.x) > 170) {
+      this.nextTrailAt = time + 85;
+      const ghost = this.add.image(this.player.x, this.player.y, this.player.texture.key, this.player.frame.name).setFlipX(this.player.flipX).setTint(0x65dce9).setAlpha(0.22).setDepth(DEPTH.player - 1);
+      this.tweens.add({ targets: ghost, alpha: 0, duration: 180, onComplete: () => ghost.destroy() });
+    }
 
     if (this.player.y > this.level.heightPx + 120) this.killPlayer();
   }
@@ -149,7 +157,7 @@ export class GameScene extends Phaser.Scene {
     cam.setZoom(1.18);
     cam.startFollow(this.player, true, 0.14, 0.14);
     cam.setDeadzone(150, 90);
-    cam.fadeIn(220, 0, 0, 0);
+    if (!reducedMotion()) cam.fadeIn(220, 0, 0, 0);
   }
 
   private setupCollisions(): void {
@@ -231,6 +239,7 @@ export class GameScene extends Phaser.Scene {
     if (this.finished || this.dying || !coin.collect()) return;
     gameState.addCoin();
     sound.play('coin');
+    floatText(this, coin.x, coin.y - 8, '+10');
     const required = this.levelDef.requiredCoins ?? 0;
     if (required > 0 && gameState.levelCoins === required) this.level.goal?.setTint(0x7ef2d0);
     if (required > 0 && gameState.levelCoins <= required) {
@@ -250,8 +259,9 @@ export class GameScene extends Phaser.Scene {
       sound.play('boost');
       player.bounce();
       gameState.addScore(enemy.points);
+      floatText(this, enemy.x, enemy.y - 12, '+' + enemy.points, '#9af9ee');
       this.burst(enemy.x, enemy.y, 0x9a6cff, 8);
-      this.cameras.main.shake(70, 0.0035);
+      if (!reducedMotion()) this.cameras.main.shake(70, 0.0035);
       return;
     }
 
@@ -281,7 +291,7 @@ export class GameScene extends Phaser.Scene {
     this.player.kill();
     sound.play('hit');
     const alive = gameState.loseLife();
-    this.cameras.main.shake(140, 0.009);
+    if (!reducedMotion()) this.cameras.main.shake(140, 0.009);
 
     this.time.delayedCall(780, () => {
       if (alive) this.scene.restart({ levelId: this.levelDef.id });
@@ -327,7 +337,7 @@ export class GameScene extends Phaser.Scene {
     });
 
     this.burst(this.player.x, this.player.y - 24, 0x7ef2d0, 18);
-    this.cameras.main.flash(180, 255, 255, 255);
+    shockRing(this, this.player.x, this.player.y, 0x7ef2d0);
 
     this.time.delayedCall(550, () => this.finishRun('complete'));
   }
@@ -396,6 +406,7 @@ export class GameScene extends Phaser.Scene {
   /* ------------------------------------------------------------ effects */
 
   private burst(x: number, y: number, tint: number, quantity: number): void {
+    if (reducedMotion()) return;
     const emitter = this.add.particles(x, y, TEX.particle, {
       speed: { min: 60, max: 190 },
       angle: { min: 200, max: 340 },

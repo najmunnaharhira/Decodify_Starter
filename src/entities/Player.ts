@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { reducedMotion, shockRing } from '@/core/motion';
 import { sound } from '@/systems/Sound';
 import { DEPTH } from '@/config/game';
 import { TUNING } from '@/config/physics';
@@ -100,6 +101,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         this.coyote = 0;
         this.jumpCutDone = false;
         sound.play('jump');
+        shockRing(this.scene, this.x, this.y + 12, 0x9adfff);
       } else if (this.tryAirJump()) {
         this.buffer = 0;
         this.jumpCutDone = false;
@@ -123,7 +125,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     // --- invulnerability blink -------------------------------------------
-    this.setAlpha(this.isInvulnerable(time) ? 0.45 + 0.25 * Math.sin(time / 55) : 1);
+    this.setAlpha(this.isInvulnerable(time) ? (reducedMotion() ? 0.7 : 0.45 + 0.25 * Math.sin(time / 55)) : 1);
   }
 
   /** A stomp bounce. Refills the jump so chaining feels good. */
@@ -146,6 +148,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.airJumpAvailable = false;
     this.body.setVelocityY(-470);
     sound.play('boost');
+    shockRing(this.scene, this.x, this.y + 10, 0x65f5d9);
     return true;
   }
 
