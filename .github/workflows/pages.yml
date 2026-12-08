@@ -24,6 +24,12 @@ jobs:
       - run: npm run check
         env:
           VITE_AI_ENABLED: 'false'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Rebuild offline-safe public bundle after browser tests
+        run: npm run build
+        env:
+          VITE_AI_ENABLED: 'false'
       - uses: actions/configure-pages@v5
         with:
           enablement: true

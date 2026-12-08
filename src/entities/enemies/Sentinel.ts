@@ -1,4 +1,5 @@
 import { TEX } from '@/core/textures';
+import { floatText, shockRing } from '@/core/motion';
 import { Enemy } from '@/entities/Enemy';
 import type { GameScene } from '@/scenes/GameScene';
 
@@ -33,12 +34,14 @@ export class Sentinel extends Enemy {
           this.phase = 'warning';
           this.until = time + 550;
           this.setTint(0xffc857);
+          floatText(scene, this.x, this.y - 22, '!', '#ffdf87');
         }
       }
     } else if (this.phase === 'warning' && time >= this.until) {
       this.phase = 'charge';
       this.until = time + 650;
       this.setTint(0xff667c);
+      shockRing(scene, this.x, this.y, 0xff667c);
     } else if (this.phase === 'charge' && (time >= this.until || !safe(this.dir))) {
       this.phase = 'recover';
       this.until = time + 850;

@@ -99,7 +99,7 @@ export class GameScene extends Phaser.Scene {
 
     this.level = new LevelManager(this, def);
     this.level.build();
-    if (def.requiredCoins && this.level.goal) this.level.goal.setTint(0xff7777);
+    this.level.goal?.setLocked(Boolean(def.requiredCoins));
 
     const spawn = this.level.tileToWorld(def.playerStart.x, def.playerStart.y);
     this.player = createPlayer(this, spawn.x, spawn.y);
@@ -121,6 +121,12 @@ export class GameScene extends Phaser.Scene {
     });
 
     this.bindKeys();
+    const motif = def.theme === 'core' ? [110, 164.81, 130.81, 196, 110, 0, 130.81, 0] : [130.81, 196, 164.81, 220, 130.81, 0, 196, 0];
+    let beat = 0;
+    this.time.addEvent({ delay: 560, loop: true, callback: () => {
+      const note = motif[beat++ % motif.length];
+      if (note && !this.finished && !this.dying) sound.ambient(note);
+    } });
 
     this.events.once('shutdown', () => {
       this.sceneRun += 1;
@@ -241,7 +247,10 @@ export class GameScene extends Phaser.Scene {
     sound.play('coin');
     floatText(this, coin.x, coin.y - 8, '+10');
     const required = this.levelDef.requiredCoins ?? 0;
-    if (required > 0 && gameState.levelCoins === required) this.level.goal?.setTint(0x7ef2d0);
+    if (required > 0 && gameState.levelCoins === required) {
+      this.level.goal?.setLocked(false);
+      if (this.level.goal) shockRing(this, this.level.goal.x, this.level.goal.y - 39, 0x7ef2d0);
+    }
     if (required > 0 && gameState.levelCoins <= required) {
       bus.emit('toast', { text: gameState.levelCoins === required ? 'SIGNAL RESTORED — exit unlocked!' : `SIGNALS ${gameState.levelCoins}/${required}` });
     }

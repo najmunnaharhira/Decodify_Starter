@@ -40,15 +40,11 @@ async function bootToLevel(page: Page): Promise<void> {
   await bootToTitle(page);
 
   await page.keyboard.press('Enter');
-  await page.waitForTimeout(400);
-  expect(await activeScenes(page)).toContain('LevelSelect');
+  await expect.poll(() => activeScenes(page), { timeout: 8000 }).toContain('LevelSelect');
 
   await page.keyboard.press('Enter');
-  await page.waitForTimeout(700);
-
-  const scenes = await activeScenes(page);
-  expect(scenes).toContain('Game');
-  expect(scenes).toContain('Hud');
+  await expect.poll(() => activeScenes(page), { timeout: 8000 }).toContain('Game');
+  await expect.poll(() => activeScenes(page), { timeout: 8000 }).toContain('Hud');
 }
 
 test('boots, starts 1-1, and survives movement input', async ({ page }) => {

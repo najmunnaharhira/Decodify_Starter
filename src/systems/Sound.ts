@@ -24,6 +24,21 @@ class GameSound {
     try { localStorage.setItem('decodify.mute', this.muted ? '1' : '0'); } catch {}
     return this.muted;
   }
+  ambient(note: number): void {
+    const ctx = this.ctx;
+    if (!ctx || ctx.state !== 'running' || this.muted || (typeof document !== 'undefined' && document.hidden)) return;
+    try {
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = note;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.022, t + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+      osc.start(t); osc.stop(t + 0.5);
+    } catch { /* Optional audio. */ }
+  }
   play(effect: Effect): void {
     const ctx = this.ctx;
     if (!ctx || ctx.state !== 'running' || this.muted) return;
