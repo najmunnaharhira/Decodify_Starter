@@ -17,6 +17,8 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 
 ## Code Catalysts update
 
+Full UI colour pass: gradient browser shell, violet and cyan buttons, differentiated touch controls, brighter pause/result panels and colourful HUD accents. Menu buttons render above overlays. No gameplay rules changed.
+
 Vibrant colour pass: brighter distinct stage palettes, multicoloured city windows, warmer sunlight, neon stage-card accents and improved title decorations. Visual-only update; no level geometry or physics changed.
 
 Atmosphere pass: procedural gradient skies, layered haze, distant city silhouettes, digital rain, mountain shading, landing dust, portal ground glow, animated mission progress and menu scan sweeps. All visuals are lightweight shapes; collision geometry remains unchanged. Demo recording now explicitly installs FFmpeg and checks the 180-second cap.

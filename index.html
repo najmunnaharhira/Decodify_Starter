@@ -47,16 +47,16 @@
         image-rendering: pixelated;
         touch-action: none;
       }
-      #shell { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #172d42, #080d19 76%); }
+      #shell { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 14% 10%, #125ca0 0, transparent 50%), radial-gradient(ellipse at 88% 85%, #8c235c 0, transparent 48%), linear-gradient(135deg,#17255d,#31195a 54%,#113e57); }
       #mobile-top, #mobile-bottom { display: none; }
-      #fullscreen { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 3; border: 1px solid #56869f; background: #0b1727e8; color: #d9faff; border-radius: 8px; padding: 9px 13px; font: 600 12px system-ui; cursor: pointer; }
+      #fullscreen { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 3; border: 1px solid #b9a7ff; background: linear-gradient(120deg,#12467d,#713295); color: #d9faff; border-radius: 8px; padding: 9px 13px; font: 600 12px system-ui; cursor: pointer; }
       @media (pointer: coarse) and (orientation: portrait) {
         #shell { grid-template-rows: 1fr auto 1fr; padding: 20px 0; box-sizing: border-box; }
-        #game { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; grid-row: 2; overflow: hidden; box-shadow: 0 0 32px #48cfe22b; }
+        #game { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; grid-row: 2; overflow: hidden; box-shadow: 0 0 40px #36d9ff88, 0 0 0 2px #ac8dfc; }
         #mobile-top, #mobile-bottom { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; color: #8db9d0; max-width: 88%; padding: 14px; }
         #mobile-top { grid-row: 1; align-self: end; }
         #mobile-bottom { grid-row: 3; align-self: start; }
-        #mobile-top strong { color: #d8faff; font-size: 26px; letter-spacing: .13em; }
+        #mobile-top strong { color: #fff5b0; text-shadow: 0 0 20px #ff59cb; font-size: 32px; letter-spacing: .13em; }
         #mobile-top small, #mobile-bottom small { font-size: 12px; letter-spacing: .08em; }
         #mobile-bottom b { color: #87f2de; font-size: 15px; }
       }

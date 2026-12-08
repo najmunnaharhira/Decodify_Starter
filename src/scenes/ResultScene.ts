@@ -25,10 +25,12 @@ export class ResultScene extends Phaser.Scene {
     const best = save.bestFor(data.levelId);
 
     this.add
-      .rectangle(0, 0, GAME.WIDTH, GAME.HEIGHT, complete ? 0x10251c : 0x26141a, 0.92)
+      .rectangle(0, 0, GAME.WIDTH, GAME.HEIGHT, complete ? 0x16395a : 0x432148, 0.92)
       .setOrigin(0)
       .setDepth(DEPTH.background);
 
+    this.add.rectangle(GAME.WIDTH/2,270,720,466,0x141b3b,0.88).setStrokeStyle(3,complete ? 0x70efdc : 0xf69fca,0.95).setDepth(DEPTH.background+1);
+    this.add.rectangle(GAME.WIDTH/2,64,680,4,0xfbd47c,0.9).setDepth(DEPTH.background+2);
     const headline = this.add
       .text(GAME.WIDTH / 2, 118, complete ? (next ? 'LEVEL COMPLETE' : 'SYSTEM RESTORED') : 'GAME OVER', {
         fontFamily: GAME.FONT,

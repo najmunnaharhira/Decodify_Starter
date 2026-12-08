@@ -21,6 +21,8 @@ export class PauseScene extends Phaser.Scene {
       .setScrollFactor(0)
       .setDepth(DEPTH.overlay - 1);
 
+    this.add.rectangle(GAME.WIDTH/2,270,480,380,0x302053,0.97).setStrokeStyle(3,0x91e9ff,0.95).setDepth(DEPTH.overlay);
+    this.add.rectangle(GAME.WIDTH/2,94,420,4,0xf3a1ff).setDepth(DEPTH.overlay);
     this.add
       .text(GAME.WIDTH / 2, 132, 'PAUSED', {
         fontFamily: GAME.FONT,

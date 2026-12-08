@@ -37,11 +37,12 @@ export class HudScene extends Phaser.Scene {
     const mobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
     this.add
-      .rectangle(0, 0, GAME.WIDTH, 62, 0x0b1220, 0.87)
+      .rectangle(0, 0, GAME.WIDTH, 62, 0x20204a, 0.94)
       .setOrigin(0)
       .setScrollFactor(0)
       .setDepth(DEPTH.hud - 1);
 
+    this.add.rectangle(GAME.WIDTH/2,61,GAME.WIDTH,2,0x9e9aff,0.9).setDepth(DEPTH.hud);
     this.add.image(30, 27, TEX.coin).setScrollFactor(0).setDepth(DEPTH.hud);
 
     this.coinsText = this.add

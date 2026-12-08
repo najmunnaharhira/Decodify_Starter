@@ -95,7 +95,7 @@ export class TitleScene extends Phaser.Scene {
       if(!reducedMotion()) this.tweens.add({targets:line,alpha:0.2,duration:850+i*100,yoyo:true,repeat:-1});
     }
     const mobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
-    this.add.rectangle(centerX, 270, 710, 460, 0x081525, 0.72).setStrokeStyle(2, 0x50cbe3, 0.6);
+    this.add.rectangle(centerX, 270, 710, 460, 0x20183e, 0.82).setStrokeStyle(3, 0xac9cff, 0.95);
     this.add.text(centerX, 64, 'CODE CATALYSTS  /  MISSION 01', { fontFamily: GAME.MONO, fontSize: '15px', color: '#79e5ed' }).setOrigin(0.5);
     const ring = this.add.circle(centerX, 295, 72, 0x0b273e, 0.8).setStrokeStyle(3, 0x57dbef, 0.7);
     if (!reducedMotion()) this.tweens.add({ targets: ring, scale: 1.12, alpha: 0.55, duration: 1200, yoyo: true, repeat: -1 });
@@ -137,7 +137,7 @@ export class TitleScene extends Phaser.Scene {
       ease: 'Sine.easeInOut',
     });
 
-    const playFrame = this.add.rectangle(centerX, 392, 340, 54, 0x14566d, 0.95).setStrokeStyle(2, 0x80f2e7);
+    const playFrame = this.add.rectangle(centerX, 392, 340, 54, 0x66329a, 0.95).setStrokeStyle(3, 0xf8a6ff);
     if (!reducedMotion()) this.tweens.add({ targets: playFrame, alpha: 0.72, duration: 1000, yoyo: true, repeat: -1 });
     this.add
       .text(centerX, 392, mobile ? 'TAP TO PLAY' : 'ENTER / TAP TO PLAY', {

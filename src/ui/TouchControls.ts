@@ -24,9 +24,11 @@ export class TouchControls {
     glyph: string,
     action: 'left' | 'right' | 'jump',
   ): void {
+    const accent = action === 'jump' ? 0xffc8ed : 0x9cefff;
+    const idle = action === 'jump' ? 0x662b82 : 0x154879;
     const circle = this.scene.add
-      .circle(x, y, radius, 0x102333, 0.82)
-      .setStrokeStyle(3, 0x85e8ff, 0.9)
+      .circle(x, y, radius, idle, 0.88)
+      .setStrokeStyle(3, accent, 0.95)
       .setScrollFactor(0)
       .setDepth(DEPTH.hud)
       .setInteractive({ useHandCursor: false });
@@ -43,7 +45,7 @@ export class TouchControls {
 
     const press = (down: boolean) => {
       input.setTouch(action, down);
-      circle.setFillStyle(down ? 0x267f9d : 0x102333, 0.88);
+      circle.setFillStyle(down ? (action === 'jump' ? 0xad479a : 0x267f9d) : idle, 0.88);
     };
 
     circle.on('pointerdown', () => press(true));
