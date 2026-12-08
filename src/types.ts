@@ -47,9 +47,11 @@ export interface LevelDef {
   objects?: SpawnSpec[];
   /** Short line shown when the level starts. */
   hint?: string;
+  /** Optional number of signals required to activate the goal. */
+  requiredCoins?: number;
 }
 
-export type ThemeName = 'meadow' | 'cave' | 'dusk';
+export type ThemeName = 'meadow' | 'cave' | 'dusk' | 'network' | 'core';
 
 /** Theme colours + which tile textures to draw. */
 export interface Theme {

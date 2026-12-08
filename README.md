@@ -4,6 +4,17 @@ Decodify is a 2D Phaser 3 + TypeScript platformer starter kit for the **Decode D
 
 Two levels, three lives, coins, stompable enemies, springs, moving platforms, NPCs with dialogue, a level validator, and a live physics tuning panel already work out of the box. Every feature is either JSON data or a small module you can extend.
 
+## Code Catalysts — Glitch Protocol (initial development)
+
+- Two added stages: **1-3 Corrupted Network** and **1-4 Quantum Core**.
+- Signal gates require 5 and 8 coins respectively before the exit activates.
+- Original Sentinel enemy patrols, warns in amber, charges in red, and recovers in violet.
+- New cyber-themed palettes and tile tinting; four cards fit the level-select screen and the judge's U shortcut is preserved.
+- Optional reactive AI dialogue: PATCH and NOVA use the current level hint, collected signals, and lives when requesting three short lines from an OpenAI-compatible gateway. Static dialogue is immediate and remains available when the gateway is unavailable. AI never controls physics or progression.
+- Existing keyboard and touch controls are unchanged. The starter's procedural textures are reused and modified through tinting; no external assets added.
+- For local AI setup see [docs/AI.md](docs/AI.md). Do not expose real provider credentials in a browser bundle; use a trusted server-side proxy for any public deployment.
+- Verification pending: run `npm run check`, play all four stages, and test the new NPCs with the gateway enabled and disabled before submission.
+
 ## Prerequisites and quickstart
 
 Install **Node 22.12+ LTS** before the hackathon starts (`node -v` to verify).

@@ -92,6 +92,7 @@ export class LevelManager {
             const exposedTop = this.kindAt(x, y - 1) !== 'solid';
             this.scene.add
               .image(px, py, exposedTop ? TEX.tileGrass : TEX.tileDirt)
+              .setTint(this.def.theme === 'network' ? 0x82d9ff : this.def.theme === 'core' ? 0xd9a3ff : 0xffffff)
               .setDepth(DEPTH.tiles);
             break;
           }

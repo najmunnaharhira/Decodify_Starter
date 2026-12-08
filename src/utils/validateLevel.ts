@@ -136,6 +136,10 @@ export function validateLevel(raw: unknown, source = '<level>'): ValidationResul
       if (object.type === 'goal') goals.push(object as SpawnSpec);
     });
 
+    if (level.requiredCoins !== undefined && (!Number.isInteger(level.requiredCoins) || level.requiredCoins < 0 || level.requiredCoins > objects.filter(object => isRecord(object) && object.type === 'coin').length)) {
+      fail('requiredCoins must be a nonnegative integer no greater than the number of coins');
+    }
+
     if (goals.length === 0) {
       fail('level has no `goal` object — it can never be completed');
     } else if (goals.length > 1) {

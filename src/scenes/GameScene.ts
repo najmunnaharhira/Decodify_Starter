@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { requestGuide } from '@/ai/guide';
 import { DEPTH, GAME, SCENES } from '@/config/game';
 import { TUNING } from '@/config/physics';
 import { resolveTheme } from '@/config/theme';
@@ -48,6 +49,9 @@ export class GameScene extends Phaser.Scene {
 
   private finished = false;
   private dying = false;
+  private guideRequested = new WeakSet<Npc>();
+  private sceneRun = 0;
+  private nextGateHintAt = 0;
   private tuning?: TuningPanel;
   /** Last-seen platform positions, so we can compute their per-frame motion. */
   private platformPrev = new Map<MovingPlatform, { x: number; y: number }>();
@@ -68,6 +72,9 @@ export class GameScene extends Phaser.Scene {
     this.finished = false;
     this.dying = false;
     this.platformPrev.clear();
+    this.guideRequested = new WeakSet<Npc>();
+    this.sceneRun += 1;
+    this.nextGateHintAt = 0;
     gameState.startLevel(def.id);
     input.clearTransient();
 
@@ -110,6 +117,7 @@ export class GameScene extends Phaser.Scene {
     this.bindKeys();
 
     this.events.once('shutdown', () => {
+      this.sceneRun += 1;
       this.scene.stop(SCENES.HUD);
       this.tuning?.destroy();
       this.tuning = undefined;
@@ -167,7 +175,9 @@ export class GameScene extends Phaser.Scene {
     });
 
     this.physics.add.overlap(this.player, this.groups.npcs, (_p, object) => {
-      (object as Npc).talk(this.time.now);
+      const npc = object as Npc;
+      npc.talk(this.time.now);
+      this.refreshGuide(npc);
     });
 
     if (this.level.goal) {
@@ -191,9 +201,33 @@ export class GameScene extends Phaser.Scene {
 
   /* ------------------------------------------------------- interaction */
 
+  private refreshGuide(npc: Npc): void {
+    if (this.guideRequested.has(npc) || this.finished || this.dying) return;
+    // Only the new story levels opt into AI; authored dialogue is immediate.
+    if (!this.levelDef.requiredCoins) return;
+    this.guideRequested.add(npc);
+    const run = this.sceneRun;
+    void requestGuide({ npc: npc.npcName, level: this.levelDef.name,
+      hint: this.levelDef.hint ?? '', lives: gameState.lives,
+      coins: gameState.levelCoins, requiredCoins: this.levelDef.requiredCoins,
+    }).then(lines => {
+      if (run !== this.sceneRun || !npc.active || this.finished || this.dying) return;
+      if (lines) {
+        npc.setLines(lines);
+        bus.emit('toast', { text: 'AI guide online: speak to ' + npc.npcName + ' again.' });
+      } else {
+        bus.emit('toast', { text: 'Guide offline: local mission advice remains available.' });
+      }
+    });
+  }
+
   private handleCoin(coin: Coin): void {
     if (!coin.collect()) return;
     gameState.addCoin();
+    const required = this.levelDef.requiredCoins ?? 0;
+    if (required > 0 && gameState.levelCoins <= required) {
+      bus.emit('toast', { text: gameState.levelCoins === required ? 'SIGNAL RESTORED — exit unlocked!' : `SIGNALS ${gameState.levelCoins}/${required}` });
+    }
     this.burst(coin.x, coin.y, 0xffd166, 6);
   }
 
@@ -249,6 +283,14 @@ export class GameScene extends Phaser.Scene {
 
   private completeLevel(): void {
     if (this.finished || this.dying) return;
+    const required = this.levelDef.requiredCoins ?? 0;
+    if (gameState.levelCoins < required) {
+      if (this.time.now >= this.nextGateHintAt) {
+        this.nextGateHintAt = this.time.now + 2200;
+        bus.emit('toast', { text: `Exit locked: collect ${required - gameState.levelCoins} more signals.` });
+      }
+      return;
+    }
     this.finished = true;
 
     this.player.body.setVelocity(0, 0);
