@@ -89,6 +89,11 @@ export class TitleScene extends Phaser.Scene {
     createBackground(this, theme, GAME.WIDTH);
 
     const centerX = GAME.WIDTH / 2;
+    for (let i=0;i<6;i++) {
+      const color=[0x4edfff,0x8c8bff,0xf5a1ff][i%3];
+      const line=this.add.rectangle(25+i*17,155+i*42,18,3,color,0.65);
+      if(!reducedMotion()) this.tweens.add({targets:line,alpha:0.2,duration:850+i*100,yoyo:true,repeat:-1});
+    }
     const mobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
     this.add.rectangle(centerX, 270, 710, 460, 0x081525, 0.72).setStrokeStyle(2, 0x50cbe3, 0.6);
     this.add.text(centerX, 64, 'CODE CATALYSTS  /  MISSION 01', { fontFamily: GAME.MONO, fontSize: '15px', color: '#79e5ed' }).setOrigin(0.5);

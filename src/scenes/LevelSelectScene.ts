@@ -8,6 +8,8 @@ import { save } from '@/systems/SaveManager';
 import { gameState } from '@/systems/GameState';
 import type { LevelDef } from '@/types';
 
+const STAGE_COLORS = [0x73e9b6, 0xffbd7d, 0x58dcff, 0xf5a1ff];
+
 interface Card {
   level: LevelDef;
   container: Phaser.GameObjects.Container;
@@ -108,7 +110,9 @@ export class LevelSelectScene extends Phaser.Scene {
     const total = world.levels.length * width + (world.levels.length - 1) * gap;
     const x = GAME.WIDTH / 2 - total / 2 + width / 2 + localIndex * (width + gap);
 
+    const accent = STAGE_COLORS[this.cards.length % STAGE_COLORS.length];
     const frame = this.add.rectangle(0, 0, width, height, 0x16202e, 0.92).setOrigin(0.5);
+    const ribbon = this.add.rectangle(0, -height/2+3, width-6, 5, accent, unlocked ? 1 : 0.55);
     frame.setStrokeStyle(2, 0xffffff, 0.2);
 
     const number = this.add
@@ -148,7 +152,7 @@ export class LevelSelectScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    const container = this.add.container(x, y, [frame, number, name, stats, badge]);
+    const container = this.add.container(x, y, [frame, ribbon, number, name, stats, badge]);
     container.setSize(width, height);
     container.setInteractive({ useHandCursor: true });
 
@@ -171,7 +175,7 @@ export class LevelSelectScene extends Phaser.Scene {
     this.selected = (index + this.cards.length) % this.cards.length;
     this.cards.forEach((card, i) => {
       const active = i === this.selected;
-      card.frame.setStrokeStyle(active ? 3 : 2, active ? 0xffd166 : 0xffffff, active ? 0.95 : 0.2);
+      card.frame.setStrokeStyle(active ? 3 : 2, active ? 0xffd166 : STAGE_COLORS[i % STAGE_COLORS.length], active ? 0.95 : 0.46);
       card.frame.setFillStyle(active ? 0x1f2d40 : 0x16202e, 0.94);
       if (!reducedMotion()) this.tweens.add({ targets: card.frame, scaleX: active ? 1.025 : 1, scaleY: active ? 1.025 : 1, duration: 140 });
     });

@@ -7,8 +7,8 @@ import type { Theme } from '@/types';
 export function addAtmosphere(scene: Phaser.Scene, theme: Theme, width: number): void {
   const cyber = theme.sky === 0x10172e || theme.sky === 0x1b102c;
   const sky = scene.add.graphics().setScrollFactor(0).setDepth(DEPTH.background);
-  const top = cyber ? 0x060b1b : theme.sky === 0x7dc4e8 ? 0x4084b3 : 0x11152c;
-  const bottom = cyber ? theme.hillNear : theme.sky === 0x7dc4e8 ? 0xd3e6c7 : theme.hillFar;
+  const top = cyber ? (theme.sky === 0x1b102c ? 0x291449 : 0x102655) : theme.sky === 0x7dc4e8 ? 0x429fe8 : 0x3e3679;
+  const bottom = cyber ? theme.hillNear : theme.sky === 0x7dc4e8 ? 0xf4edc1 : 0xf6a4a3;
   for (let y = -100; y < GAME.HEIGHT + 100; y += 12) {
     const t = Math.max(0, Math.min(1, (y + 100) / (GAME.HEIGHT + 200)));
     const channel = (shift: number) => Math.round(((top >> shift) & 255) * (1-t) + ((bottom >> shift) & 255) * t);
@@ -19,7 +19,7 @@ export function addAtmosphere(scene: Phaser.Scene, theme: Theme, width: number):
   const gx = cyber ? 730 : 790;
   const gy = 120;
   for (let i=10;i>0;i--) {
-    glow.fillStyle(cyber ? theme.accent : 0xfff4cb, 0.025);
+    glow.fillStyle(cyber ? theme.accent : 0xfff4cb, 0.036);
     glow.fillCircle(gx,gy,i*15);
   }
   const haze = scene.add.graphics().setScrollFactor(0.08).setDepth(DEPTH.hills - 3);

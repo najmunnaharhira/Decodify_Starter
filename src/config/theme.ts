@@ -7,12 +7,12 @@ import type { Theme, ThemeName } from '@/types';
  * Add a theme here and it is instantly usable in any level JSON.
  */
 export const THEMES: Record<ThemeName, Theme> = {
-  network: { sky: 0x10172e, hillFar: 0x192f49, hillNear: 0x21455b, cloud: 0x5197ab, accent: 0x40e3db },
-  core: { sky: 0x1b102c, hillFar: 0x392348, hillNear: 0x542d68, cloud: 0x8864b2, accent: 0xf1a5ff },
+  network: { sky: 0x10172e, hillFar: 0x214d79, hillNear: 0x247d99, cloud: 0x77c6f0, accent: 0x55f9e5 },
+  core: { sky: 0x1b102c, hillFar: 0x503079, hillNear: 0x8b459b, cloud: 0xc287e0, accent: 0xffa1df },
   meadow: {
     sky: 0x7dc4e8,
-    hillFar: 0x9fd39a,
-    hillNear: 0x6fb56a,
+    hillFar: 0x86d8ab,
+    hillNear: 0x3da88c,
     cloud: 0xf6fbff,
     accent: 0x3f8f4a,
   },
@@ -25,9 +25,9 @@ export const THEMES: Record<ThemeName, Theme> = {
   },
   dusk: {
     sky: 0x3b2b57,
-    hillFar: 0x5b3f74,
-    hillNear: 0x7c4f7e,
-    cloud: 0xf0b8a8,
+    hillFar: 0x8966a5,
+    hillNear: 0xa5629b,
+    cloud: 0xffc8a6,
     accent: 0xe38f5c,
   },
 };

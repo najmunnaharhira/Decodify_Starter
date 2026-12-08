@@ -98,9 +98,9 @@ function drawDirt(ctx: Ctx): void {
 function drawGrassTop(ctx: Ctx): void {
   drawDirt(ctx);
 
-  ctx.fillStyle = '#4fae56';
+  ctx.fillStyle = '#35ad70';
   ctx.fillRect(0, 0, 32, 9);
-  ctx.fillStyle = '#6fd272';
+  ctx.fillStyle = '#a0ed85';
   ctx.fillRect(0, 0, 32, 4);
   ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
   ctx.fillRect(0, 9, 32, 2);

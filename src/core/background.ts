@@ -33,6 +33,8 @@ export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: num
       skyline.fillStyle(0x080d19, 0.4); skyline.fillRect(x + 43, GAME.HEIGHT - h + 3, 12, h);
       skyline.fillStyle(theme.accent, 0.25); skyline.fillRect(x + 22, GAME.HEIGHT - h - 15, 2, 15);
       for (let y = GAME.HEIGHT - h + 14; y < GAME.HEIGHT - 20; y += 17) {
+        const palette = [theme.accent, 0x86a6ff, 0xffb96a, 0xe58cff];
+        skyline.fillStyle(palette[Math.abs(Math.floor((x+y)/17))%palette.length], 0.64);
         skyline.fillRect(x + 12, y, 6, 4); skyline.fillRect(x + 34, y, 6, 4);
       }
     }
@@ -46,7 +48,7 @@ export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: num
     .setDepth(DEPTH.hills - 1);
   sun.fillStyle(0xffffff, 0.18);
   sun.fillCircle(GAME.WIDTH - 150, 110, 80);
-  sun.fillStyle(0xffffff, 0.3);
+  sun.fillStyle(0xfff1bb, 0.65);
   sun.fillCircle(GAME.WIDTH - 150, 110, 52);
 
   // Layered pixel mountain silhouettes and small ruins give the early stages depth.
