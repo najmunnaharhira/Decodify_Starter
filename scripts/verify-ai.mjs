@@ -4,15 +4,15 @@ if (env.VITE_AI_ENABLED !== 'true') {
   console.error('AI is disabled. Set VITE_AI_ENABLED=true in .env.local.');
   process.exit(1);
 }
-const target = (env.FREELLMAPI_URL || 'http://localhost:3001').replace(/\/+$/, '');
+const target = (env.AI_UPSTREAM_BASE || (env.FREELLMAPI_URL || 'http://localhost:3001').replace(/\/+$/, '') + '/v1').replace(/\/+$/, '');
 const model = env.VITE_AI_MODEL || 'auto';
 const key = env.AI_PROXY_API_KEY || '';
-if (new URL(target).hostname === 'api.groq.com' && !key) {
+if (['api.groq.com', 'generativelanguage.googleapis.com'].includes(new URL(target).hostname) && !key) {
   console.error('Missing AI_PROXY_API_KEY in .env.local.');
   process.exit(1);
 }
 const proxy = process.argv.includes('--proxy');
-const endpoint = proxy ? 'http://localhost:5173/llm/v1/chat/completions' : target + '/v1/chat/completions';
+const endpoint = proxy ? 'http://localhost:5173/llm/v1/chat/completions' : target + '/chat/completions';
 const started = performance.now();
 try {
   const response = await fetch(endpoint, {

@@ -4,10 +4,12 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
+  const upstream = new URL(env.AI_UPSTREAM_BASE || (env.FREELLMAPI_URL || 'http://localhost:3001').replace(/\/+$/, '') + '/v1');
+  const upstreamPath = upstream.pathname.replace(/\/+$/, '');
   const llmProxy = {
-    target: env.FREELLMAPI_URL || 'http://localhost:3001',
+    target: upstream.origin,
     changeOrigin: true,
-    rewrite: (path: string) => path.replace(/^\/llm/, ''),
+    rewrite: (path: string) => path.replace(/^\/llm\/v1(?=\/|$)/, upstreamPath),
     ...(env.AI_PROXY_API_KEY ? { headers: { Authorization: `Bearer ${env.AI_PROXY_API_KEY}` } } : {}),
   };
 
