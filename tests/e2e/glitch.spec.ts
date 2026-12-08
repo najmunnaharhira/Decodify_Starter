@@ -68,3 +68,32 @@ for (const online of [true,false]) {
     expect(errors).toEqual([]);
   });
 }
+
+test('network failure leaves authored NPC dialogue and controls working', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  let called = 0;
+  await page.route('**/llm/v1/chat/completions', route => {
+    called++;
+    return route.abort('failed');
+  });
+  await startStage(page, 3);
+  await page.evaluate(() => {
+    const s = (window as any).__DECODIFY__.scene.getScene('Game');
+    const npc = s.groups.npcs.getChildren()[0];
+    s.player.body.reset(npc.x, npc.y);
+  });
+  await expect.poll(() => called).toBe(1);
+  await expect.poll(() => page.evaluate(() => {
+    const s = (window as any).__DECODIFY__.scene.getScene('Game');
+    const npc = s.groups.npcs.getChildren()[0];
+    return s.guideRequested.get(npc)?.pending;
+  })).toBe(false);
+  expect(await page.evaluate(() => (window as any).__DECODIFY__.scene.getScene('Game').groups.npcs.getChildren()[0].lines[0])).toBe('Collect five signals to unlock the exit.');
+  const x = await page.evaluate(() => (window as any).__DECODIFY__.scene.getScene('Game').player.x);
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(300);
+  await page.keyboard.up('ArrowRight');
+  expect(await page.evaluate(() => (window as any).__DECODIFY__.scene.getScene('Game').player.x)).toBeGreaterThan(x + 10);
+  expect(errors).toEqual([]);
+});

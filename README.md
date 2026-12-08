@@ -4,7 +4,7 @@ Decodify is a 2D Phaser 3 + TypeScript platformer starter kit for the **Decode D
 
 Two levels, three lives, coins, stompable enemies, springs, moving platforms, NPCs with dialogue, a level validator, and a live physics tuning panel already work out of the box. Every feature is either JSON data or a small module you can extend.
 
-## Code Catalysts — Glitch Protocol (initial development)
+## Code Catalysts — Glitch Protocol
 
 - Two added stages: **1-3 Corrupted Network** and **1-4 Quantum Core**.
 - Signal gates require 5 and 8 coins respectively before the exit activates.
@@ -17,11 +17,13 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 
 ## Code Catalysts update
 
+**Public demo deployment:** GitHub Pages workflow builds with AI disabled and publishes only `dist/`. See [Pages settings](https://github.com/najmunnaharhira/Decodify_Starter/settings/pages) to select GitHub Actions if automatic enablement is denied. The site URL must be confirmed after successful deployment. Live Gemini verification remains separate and uses a private local gateway.
+
 **Live AI setup:** [Configure Gemini, Groq or FreeLLMAPI and verify a genuine model response](docs/LIVE_AI_SETUP.md). Run `npm run ai:verify` with a private `.env.local`; run `npm run ai:verify -- --proxy` with the development server running. No credentials are exposed through the browser client.
 
 Automated verification passed at commit 36cbf7a (29 unit and 6 browser tests). New browser tests exercise both signal gates and the AI request/fallback with explicitly mocked replies. These are not proof of a real provider connection. For local/preview AI, use AI_PROXY_API_KEY (server-side) rather than embedding a real provider key in VITE_ variables. Guide refresh is limited to three requests per NPC per attempt and only after meaningful progress or life changes.
 
-Original procedural hero, Sentinel and circuit tiles; cyber skyline; air boost (second jump); synthesized sound (M or HUD toggle); persistent signal counter; retry score rollback. AI is opt-in: set VITE_AI_ENABLED=true in .env.local and configure a trusted gateway. No external assets added. Verification is pending; see [submission checklist](docs/CODE_CATALYSTS_SUBMISSION.md) and [Actions](https://github.com/najmunnaharhira/Decodify_Starter/actions).
+Original procedural hero, Sentinel and circuit tiles; cyber skyline; air boost (second jump); synthesized sound (M or HUD toggle); persistent signal counter; retry score rollback. AI is opt-in: set VITE_AI_ENABLED=true in .env.local and configure a trusted gateway. No external assets added. The Gemini configuration build passed at commit 0f6f6bad; newer changes require fresh verification. See [submission checklist](docs/CODE_CATALYSTS_SUBMISSION.md) and [Actions](https://github.com/najmunnaharhira/Decodify_Starter/actions).
 
 ## Prerequisites and quickstart
 
