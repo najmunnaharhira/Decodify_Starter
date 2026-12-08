@@ -51,7 +51,7 @@ export class GameScene extends Phaser.Scene {
 
   private finished = false;
   private dying = false;
-  private guideRequested = new WeakSet<Npc>();
+  private guideRequested = new WeakMap<Npc, { pending: boolean; count: number; coins: number; lives: number; at: number }>();
   private sceneRun = 0;
   private nextGateHintAt = 0;
   private tuning?: TuningPanel;
@@ -74,7 +74,7 @@ export class GameScene extends Phaser.Scene {
     this.finished = false;
     this.dying = false;
     this.platformPrev.clear();
-    this.guideRequested = new WeakSet<Npc>();
+    this.guideRequested = new WeakMap();
     this.sceneRun += 1;
     this.nextGateHintAt = 0;
     gameState.startLevel(def.id);
@@ -205,15 +205,17 @@ export class GameScene extends Phaser.Scene {
   /* ------------------------------------------------------- interaction */
 
   private refreshGuide(npc: Npc): void {
-    if (this.guideRequested.has(npc) || this.finished || this.dying) return;
-    // Only the new story levels opt into AI; authored dialogue is immediate.
-    if (!this.levelDef.requiredCoins || !aiEnabled()) return;
-    this.guideRequested.add(npc);
+    if (this.finished || this.dying || !this.levelDef.requiredCoins || !aiEnabled()) return;
+    const previous = this.guideRequested.get(npc);
+    if (previous && (previous.pending || previous.count >= 3 || this.time.now - previous.at < 5000 || (Math.abs(gameState.levelCoins - previous.coins) < 3 && gameState.lives === previous.lives))) return;
+    const request = { pending: true, count: (previous?.count ?? 0) + 1, coins: gameState.levelCoins, lives: gameState.lives, at: this.time.now };
+    this.guideRequested.set(npc, request);
     const run = this.sceneRun;
     void requestGuide({ npc: npc.npcName, level: this.levelDef.name,
       hint: this.levelDef.hint ?? '', lives: gameState.lives,
       coins: gameState.levelCoins, requiredCoins: this.levelDef.requiredCoins,
     }).then(lines => {
+      request.pending = false;
       if (run !== this.sceneRun || !npc.active || this.finished || this.dying) return;
       if (lines) {
         npc.setLines(lines);
@@ -259,6 +261,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private handleSpring(spring: Spring): void {
+    if (this.finished || this.dying) return;
     const player = this.player;
     // Only launch when not already travelling upward: avoids re-triggering.
     if (player.body.velocity.y < -50 || !spring.canTrigger()) return;
@@ -291,7 +294,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private completeLevel(): void {
-    if (this.finished || this.dying) return;
+    if (this.finished || this.dying || gameState.lives <= 0) return;
     const required = this.levelDef.requiredCoins ?? 0;
     if (gameState.levelCoins < required) {
       if (this.time.now >= this.nextGateHintAt) {

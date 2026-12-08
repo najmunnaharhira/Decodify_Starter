@@ -68,7 +68,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (this.dead) return;
 
     const dt = Math.min(delta, 40) / 1000;
-    const onGround = this.body.blocked.down || this.body.touching.down;
+    const onGround = (this.body.blocked.down || this.body.touching.down) && this.body.velocity.y >= 0;
     if (onGround) this.airJumpAvailable = true;
 
     // Terminal velocity is enforced here so the tuning panel can change it.
@@ -130,6 +130,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   bounce(strength = TUNING.stompBounce): void {
     this.body.setVelocityY(-strength);
     this.jumpCutDone = true;
+    this.airJumpAvailable = true;
+    this.coyote = 0;
   }
 
   /**
@@ -149,6 +151,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
   springBounce(): void {
     this.body.setVelocityY(-TUNING.springVelocity);
+    this.coyote = 0;
     this.jumpCutDone = true;
     this.airJumpAvailable = true;
   }

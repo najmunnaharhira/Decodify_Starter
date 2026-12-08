@@ -17,6 +17,8 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 
 ## Code Catalysts update
 
+Previous automated verification passed at commit 4045f792. New browser tests exercise both signal gates and the AI request/fallback with explicitly mocked replies. These are not proof of a real provider connection. For local/preview AI, use AI_PROXY_API_KEY (server-side) rather than embedding a real provider key in VITE_ variables. Guide refresh is limited to three requests per NPC per attempt and only after meaningful progress or life changes.
+
 Original procedural hero, Sentinel and circuit tiles; cyber skyline; air boost (second jump); synthesized sound (M or HUD toggle); persistent signal counter; retry score rollback. AI is opt-in: set VITE_AI_ENABLED=true in .env.local and configure a trusted gateway. No external assets added. Verification is pending; see [submission checklist](docs/CODE_CATALYSTS_SUBMISSION.md) and [Actions](https://github.com/najmunnaharhira/Decodify_Starter/actions).
 
 ## Prerequisites and quickstart

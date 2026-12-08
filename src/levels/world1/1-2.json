@@ -13,7 +13,7 @@
     "^": "spike",
     "S": "spring"
   },
-  "hint": "Springs launch you higher. Ride the moving platform over the gap.",
+  "hint": "Use springs and air boost to cross broken bridges. Meet PATCH's relay guide.",
   "map": [
     "........................................................................",
     "........................................................................",
@@ -38,11 +38,11 @@
       "type": "npc.keeper",
       "x": 5,
       "y": 14,
-      "name": "Keeper",
+      "name": "RELAY",
       "lines": [
-        "Welcome to the workshop!",
-        "Open src/content/index.ts to add your own rules.",
-        "The spring over there is very proud of itself."
+        "The network is corrupted. Reach the next sector.",
+        "Springs launch you over broken bridges.",
+        "Press jump again in the air to boost."
       ]
     },
     {
