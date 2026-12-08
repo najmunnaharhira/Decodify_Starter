@@ -18,7 +18,6 @@ const REQUEST_TIMEOUT_MS = 8_000;
 
 export interface AiConfig {
   baseUrl: string;
-  apiKey: string;
   model: string;
 }
 
@@ -49,7 +48,6 @@ export function aiEnabled(): boolean {
 export function aiConfig(): AiConfig {
   return {
     baseUrl: env('VITE_AI_BASE_URL') ?? DEFAULT_BASE_URL,
-    apiKey: env('VITE_AI_API_KEY') ?? '',
     model: env('VITE_AI_MODEL') ?? DEFAULT_MODEL,
   };
 }
@@ -59,7 +57,7 @@ export function aiConfig(): AiConfig {
  * CORS, timeout, bad status, empty reply) so callers can fall back silently.
  */
 export async function ask(prompt: string, options: AskOptions = {}): Promise<string | null> {
-  const { baseUrl, apiKey, model } = aiConfig();
+  const { baseUrl, model } = aiConfig();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -72,7 +70,6 @@ export async function ask(prompt: string, options: AskOptions = {}): Promise<str
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
       },
       body: JSON.stringify({
         model,

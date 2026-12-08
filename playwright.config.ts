@@ -17,7 +17,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run build && npm run preview -- --port 4317 --strictPort',
-    env: { VITE_AI_ENABLED: 'true', VITE_AI_BASE_URL: '/llm/v1', VITE_AI_API_KEY: '' },
+    env: { VITE_AI_ENABLED: 'true', VITE_AI_BASE_URL: '/llm/v1' },
     url: 'http://localhost:4317',
     timeout: 180_000,
     reuseExistingServer: false,

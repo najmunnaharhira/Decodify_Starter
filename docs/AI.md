@@ -1,5 +1,7 @@
 # Optional AI track (up to +15% bonus): dynamic content
 
+> Code Catalysts: use the updated [real AI gateway setup](LIVE_AI_SETUP.md). The browser no longer sends provider credentials; configure `AI_PROXY_API_KEY` on the server instead. The examples below describe the original starter.
+
 > **How scoring works:** The base game accounts for 100% of the core rubric (`30% Gameplay, 25% Technical, 25% Creativity, 20% Craft`). Shipping a working runtime AI feature (generated levels, NPCs, or dialogue) earns **up to +15% bonus**, provided the game still plays normally when the model is slow, wrong, or offline.
 
 This guide is optional. The base game never imports an AI module and never makes a network request. Everything below is a seam you can wire in when ready.

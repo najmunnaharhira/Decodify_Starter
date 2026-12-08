@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "validate": "tsx scripts/validate-levels.ts",
     "check": "tsx scripts/verify-submission.ts",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "ai:verify": "node --env-file=.env.local scripts/verify-ai.mjs"
   },
   "dependencies": {
     "phaser": "3.90.0"
