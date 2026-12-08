@@ -12,11 +12,9 @@ export class TouchControls {
   private objects: Phaser.GameObjects.GameObject[] = [];
 
   constructor(private scene: Phaser.Scene) {
-    scene.input.addPointer(3);
-
-    this.makeButton(76, GAME.HEIGHT - 76, 38, '◀', 'left');
-    this.makeButton(168, GAME.HEIGHT - 76, 38, '▶', 'right');
-    this.makeButton(GAME.WIDTH - 84, GAME.HEIGHT - 92, 46, '⤒', 'jump');
+    this.makeButton(70, GAME.HEIGHT - 62, 48, '◀', 'left');
+    this.makeButton(178, GAME.HEIGHT - 62, 48, '▶', 'right');
+    this.makeButton(GAME.WIDTH - 74, GAME.HEIGHT - 64, 54, '↑', 'jump');
   }
 
   private makeButton(
@@ -27,8 +25,8 @@ export class TouchControls {
     action: 'left' | 'right' | 'jump',
   ): void {
     const circle = this.scene.add
-      .circle(x, y, radius, 0xffffff, 0.16)
-      .setStrokeStyle(2, 0xffffff, 0.35)
+      .circle(x, y, radius, 0x102333, 0.82)
+      .setStrokeStyle(3, 0x85e8ff, 0.9)
       .setScrollFactor(0)
       .setDepth(DEPTH.hud)
       .setInteractive({ useHandCursor: false });
@@ -45,7 +43,7 @@ export class TouchControls {
 
     const press = (down: boolean) => {
       input.setTouch(action, down);
-      circle.setFillStyle(0xffffff, down ? 0.34 : 0.16);
+      circle.setFillStyle(down ? 0x267f9d : 0x102333, 0.88);
     };
 
     circle.on('pointerdown', () => press(true));

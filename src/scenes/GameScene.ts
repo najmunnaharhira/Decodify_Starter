@@ -146,6 +146,7 @@ export class GameScene extends Phaser.Scene {
   private setupCamera(): void {
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.level.widthPx, Math.max(this.level.heightPx, GAME.HEIGHT));
+    cam.setZoom(1.18);
     cam.startFollow(this.player, true, 0.14, 0.14);
     cam.setDeadzone(150, 90);
     cam.fadeIn(220, 0, 0, 0);

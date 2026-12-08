@@ -76,16 +76,16 @@ export class LevelSelectScene extends Phaser.Scene {
       )
       .setOrigin(0.5);
 
+    const judge = this.add.text(GAME.WIDTH / 2, 427, 'UNLOCK ALL · JUDGE MODE', { fontFamily: GAME.MONO, fontSize: '15px', color: '#7ef2d0', backgroundColor: '#122a3e', padding: { x: 14, y: 10 } }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    const unlock = () => { save.unlockAll(WORLDS.flatMap(w => w.levels.map(l => l.id))); this.scene.restart(); };
+    judge.on('pointerdown', unlock);
     this.select(0);
 
     this.input.keyboard?.on('keydown-LEFT', () => this.move(-1));
     this.input.keyboard?.on('keydown-RIGHT', () => this.move(1));
     this.input.keyboard?.on('keydown-ENTER', () => this.startSelected());
     this.input.keyboard?.on('keydown-SPACE', () => this.startSelected());
-    this.input.keyboard?.on('keydown-U', () => {
-      save.unlockAll(WORLDS.flatMap((w) => w.levels.map((l) => l.id)));
-      this.scene.restart();
-    });
+    this.input.keyboard?.on('keydown-U', unlock);
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start(SCENES.TITLE));
     this.input.keyboard?.on('keydown', (event: KeyboardEvent) => {
       const match = /^Digit([1-9])$/.exec(event.code);

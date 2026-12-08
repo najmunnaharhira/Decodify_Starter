@@ -37,6 +37,13 @@ export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: num
   sun.fillStyle(0xffffff, 0.3);
   sun.fillCircle(GAME.WIDTH - 150, 110, 52);
 
+  // Layered pixel mountain silhouettes and small ruins give the early stages depth.
+  const peaks = scene.add.graphics().setScrollFactor(0.15).setDepth(DEPTH.hills - 1);
+  peaks.fillStyle(theme.hillFar, 0.65);
+  for (let x = -160; x < widthPx * 0.15 + GAME.WIDTH + 300; x += 210) {
+    const h = 110 + Math.abs(x % 130);
+    peaks.fillTriangle(x, GAME.HEIGHT - 55, x + 115, GAME.HEIGHT - 55 - h, x + 255, GAME.HEIGHT - 55);
+  }
   const farWidth = widthPx * 0.25 + GAME.WIDTH;
   const far = scene.add.graphics().setScrollFactor(0.25).setDepth(DEPTH.hills);
   far.fillStyle(theme.hillFar, 1);
@@ -54,6 +61,12 @@ export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: num
     near.fillEllipse(x, GAME.HEIGHT + 18, 420, 210);
   }
 
+  const ruins = scene.add.graphics().setScrollFactor(0.53).setDepth(DEPTH.hills + 2);
+  for (let x = 180; x < widthPx * 0.53 + GAME.WIDTH; x += 410) {
+    ruins.fillStyle(theme.accent, 0.28);
+    ruins.fillRect(x, GAME.HEIGHT - 125, 28, 70); ruins.fillRect(x + 28, GAME.HEIGHT - 98, 42, 43);
+    ruins.fillStyle(theme.cloud, 0.38); ruins.fillRect(x + 9, GAME.HEIGHT - 110, 9, 15);
+  }
   const cloudWidth = widthPx * 0.1 + GAME.WIDTH;
   const clouds = scene.add.graphics().setScrollFactor(0.1).setDepth(DEPTH.clouds);
   clouds.fillStyle(theme.cloud, 0.75);

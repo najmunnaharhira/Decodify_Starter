@@ -17,6 +17,8 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 
 ## Code Catalysts update
 
+Mobile polish: portrait guidance, centered aspect-ratio game area, fullscreen toggle (where supported), stronger touch controls, larger camera view, device-aware instructions and touch-accessible judge mode. Mobile and desktop browser regression checks are provided. Rotate to landscape for the largest gameplay view.
+
 **Public demo deployment:** GitHub Pages workflow builds with AI disabled and publishes only `dist/`. See [Pages settings](https://github.com/najmunnaharhira/Decodify_Starter/settings/pages) to select GitHub Actions if automatic enablement is denied. The site URL must be confirmed after successful deployment. Live Gemini verification remains separate and uses a private local gateway.
 
 **Live AI setup:** [Configure Gemini, Groq or FreeLLMAPI and verify a genuine model response](docs/LIVE_AI_SETUP.md). Run `npm run ai:verify` with a private `.env.local`; run `npm run ai:verify -- --proxy` with the development server running. No credentials are exposed through the browser client.

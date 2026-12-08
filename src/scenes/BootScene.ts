@@ -87,6 +87,11 @@ export class TitleScene extends Phaser.Scene {
     createBackground(this, theme, GAME.WIDTH);
 
     const centerX = GAME.WIDTH / 2;
+    const mobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+    this.add.rectangle(centerX, 270, 710, 460, 0x081525, 0.72).setStrokeStyle(2, 0x50cbe3, 0.6);
+    this.add.text(centerX, 64, 'CODE CATALYSTS  /  MISSION 01', { fontFamily: GAME.MONO, fontSize: '15px', color: '#79e5ed' }).setOrigin(0.5);
+    const ring = this.add.circle(centerX, 295, 72, 0x0b273e, 0.8).setStrokeStyle(3, 0x57dbef, 0.7);
+    this.tweens.add({ targets: ring, scale: 1.12, alpha: 0.55, duration: 1200, yoyo: true, repeat: -1 });
 
     this.add
       .text(centerX, 150, 'DECODIFY', {
@@ -119,8 +124,9 @@ export class TitleScene extends Phaser.Scene {
       ease: 'Sine.easeInOut',
     });
 
+    this.add.rectangle(centerX, 392, 340, 54, 0x14566d, 0.95).setStrokeStyle(2, 0x80f2e7);
     this.add
-      .text(centerX, 392, 'ENTER / TAP TO START', {
+      .text(centerX, 392, mobile ? 'TAP TO PLAY' : 'ENTER / TAP TO PLAY', {
         fontFamily: GAME.FONT,
         fontSize: '24px',
         color: '#ffd166',
@@ -132,7 +138,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         centerX,
         444,
-        'A / D  MOVE     SPACE x2  AIR BOOST     ESC  PAUSE     M  SOUND',
+        mobile ? 'TOUCH ARROWS  MOVE  /  TAP JUMP TWICE  AIR BOOST' : 'A / D  MOVE     SPACE x2  AIR BOOST     ESC  PAUSE     M  SOUND',
         {
           fontFamily: GAME.MONO,
           fontSize: '13px',

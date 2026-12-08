@@ -32,6 +32,7 @@ export class HudScene extends Phaser.Scene {
   create(data: { levelId?: string }): void {
     this.levelId = data.levelId ?? gameState.currentLevelId;
     const level = getLevel(this.levelId);
+    const mobile = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
     this.add
       .rectangle(0, 0, GAME.WIDTH, 62, 0x0b1220, 0.87)
@@ -83,7 +84,7 @@ export class HudScene extends Phaser.Scene {
       .on('pointerdown', () => this.pauseGame());
 
     this.toast = this.add
-      .text(GAME.WIDTH / 2, GAME.HEIGHT - 74, '', {
+      .text(GAME.WIDTH / 2, mobile ? 112 : GAME.HEIGHT - 74, '', {
         fontFamily: GAME.FONT,
         fontSize: '16px',
         color: '#ffffff',
@@ -106,11 +107,12 @@ export class HudScene extends Phaser.Scene {
     );
 
     if (level?.hint) {
-      this.time.delayedCall(400, () => this.showToast(level.hint ?? ''));
+      this.time.delayedCall(400, () => this.showToast(mobile && level.id === '1-1' ? 'Hold an arrow to move. Tap jump twice for air boost. Stomp enemies.' : level.hint ?? ''));
     }
 
-    if (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches) {
+    if (mobile) {
       this.touch = new TouchControls(this);
+      this.refreshStats();
     }
 
     this.events.once('shutdown', () => {
@@ -127,7 +129,7 @@ export class HudScene extends Phaser.Scene {
   private refreshStats(): void {
     this.coinsText.setText(`${gameState.coins}`);
     const required = getLevel(this.levelId)?.requiredCoins ?? 0;
-    this.mission.setText(required ? `SIGNALS ${Math.min(required, gameState.levelCoins)}/${required} | ${gameState.levelCoins >= required ? 'EXIT OPEN' : 'EXIT LOCKED'} | ${aiEnabled() ? 'AI READY' : 'LOCAL GUIDE'}` : 'SPACE x2  AIR BOOST');
+    this.mission.setText(required ? `SIGNALS ${Math.min(required, gameState.levelCoins)}/${required} | ${gameState.levelCoins >= required ? 'EXIT OPEN' : 'EXIT LOCKED'} | ${aiEnabled() ? 'AI READY' : 'LOCAL GUIDE'}` : (this.touch ? 'TAP JUMP TWICE  AIR BOOST' : 'SPACE x2  AIR BOOST'));
     this.scoreText.setText(`SCORE ${gameState.score}`);
     const filled = '♥'.repeat(gameState.lives);
     const empty = '♡'.repeat(Math.max(0, 3 - gameState.lives));
