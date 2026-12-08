@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { reducedMotion } from '@/core/motion';
+import { addAtmosphere } from '@/core/atmosphere';
 import { DEPTH, GAME } from '@/config/game';
 import type { Theme } from '@/types';
 
@@ -9,6 +10,7 @@ import type { Theme } from '@/types';
  */
 export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: number): void {
   scene.cameras.main.setBackgroundColor(theme.sky);
+  addAtmosphere(scene, theme, widthPx);
 
   if (theme.sky === 0x10172e || theme.sky === 0x1b102c) {
     const sky = scene.add.graphics().setScrollFactor(0).setDepth(DEPTH.hills - 2);
@@ -28,6 +30,8 @@ export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: num
       const h = 80 + Math.abs((x * 13) % 170);
       skyline.fillStyle(theme.hillFar, 1); skyline.fillRect(x, GAME.HEIGHT - h, 55, h);
       skyline.fillStyle(theme.accent, 0.35); skyline.fillRect(x, GAME.HEIGHT - h, 55, 2);
+      skyline.fillStyle(0x080d19, 0.4); skyline.fillRect(x + 43, GAME.HEIGHT - h + 3, 12, h);
+      skyline.fillStyle(theme.accent, 0.25); skyline.fillRect(x + 22, GAME.HEIGHT - h - 15, 2, 15);
       for (let y = GAME.HEIGHT - h + 14; y < GAME.HEIGHT - 20; y += 17) {
         skyline.fillRect(x + 12, y, 6, 4); skyline.fillRect(x + 34, y, 6, 4);
       }
@@ -51,6 +55,9 @@ export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: num
   for (let x = -160; x < widthPx * 0.15 + GAME.WIDTH + 300; x += 210) {
     const h = 110 + Math.abs(x % 130);
     peaks.fillTriangle(x, GAME.HEIGHT - 55, x + 115, GAME.HEIGHT - 55 - h, x + 255, GAME.HEIGHT - 55);
+    peaks.fillStyle(theme.cloud, 0.20);
+    peaks.fillTriangle(x + 115, GAME.HEIGHT - 55 - h, x + 150, GAME.HEIGHT - 55 - h * 0.40, x + 255, GAME.HEIGHT - 55);
+    peaks.fillStyle(theme.hillFar, 0.65);
   }
   const farWidth = widthPx * 0.25 + GAME.WIDTH;
   const far = scene.add.graphics().setScrollFactor(0.25).setDepth(DEPTH.hills);

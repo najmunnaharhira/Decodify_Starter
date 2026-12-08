@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { sound } from '@/systems/Sound';
+import { reducedMotion } from '@/core/motion';
 import { aiEnabled } from '@/ai/client';
 import { DEPTH, GAME, SCENES } from '@/config/game';
 import { bus } from '@/core/EventBus';
@@ -24,6 +25,7 @@ export class HudScene extends Phaser.Scene {
   private levelId = '';
   private mission!: Phaser.GameObjects.Text;
   private toastTimer?: Phaser.Time.TimerEvent;
+  private progress?: Phaser.GameObjects.Rectangle;
 
   constructor() {
     super(SCENES.HUD);
@@ -63,6 +65,11 @@ export class HudScene extends Phaser.Scene {
       .setShadow(0, 2, '#00000088', 3);
 
     this.mission = this.add.text(GAME.WIDTH / 2, 40, '', { fontFamily: GAME.MONO, fontSize: '12px', color: '#7ef2d0' }).setOrigin(0.5).setDepth(DEPTH.hud);
+    this.progress = undefined;
+    if (level?.requiredCoins) {
+      this.add.rectangle(GAME.WIDTH/2, 56, 226, 3, 0x304656).setDepth(DEPTH.hud);
+      this.progress = this.add.rectangle(GAME.WIDTH/2-113,56,226,3,0x7ef2d0).setOrigin(0,0.5).setScale(0,1).setDepth(DEPTH.hud+1);
+    }
     const mute = this.add.text(GAME.WIDTH - 174, 27, sound.muted ? 'MUTE' : 'SOUND', { fontFamily: GAME.MONO, fontSize: '12px', color: '#b9e8ff' }).setOrigin(1, 0.5).setDepth(DEPTH.hud).setInteractive({ useHandCursor: true });
     const toggleSound = () => mute.setText(sound.toggle() ? 'MUTE' : 'SOUND');
     mute.on('pointerdown', toggleSound);
@@ -130,6 +137,12 @@ export class HudScene extends Phaser.Scene {
     this.coinsText.setText(`${gameState.coins}`);
     const required = getLevel(this.levelId)?.requiredCoins ?? 0;
     this.mission.setText(required ? `SIGNALS ${Math.min(required, gameState.levelCoins)}/${required} | ${gameState.levelCoins >= required ? 'EXIT OPEN' : 'EXIT LOCKED'} | ${aiEnabled() ? 'AI READY' : 'LOCAL GUIDE'}` : (this.touch ? 'TAP JUMP TWICE  AIR BOOST' : 'SPACE x2  AIR BOOST'));
+    if (required && this.progress) {
+      const fraction = Math.min(1,gameState.levelCoins/required);
+      this.tweens.killTweensOf(this.progress);
+      if (reducedMotion()) this.progress.setScale(fraction,1);
+      else this.tweens.add({targets:this.progress,scaleX:fraction,duration:230,ease:'Cubic.easeOut'});
+    }
     this.scoreText.setText(`SCORE ${gameState.score}`);
     const filled = '♥'.repeat(gameState.lives);
     const empty = '♡'.repeat(Math.max(0, 3 - gameState.lives));
@@ -140,11 +153,14 @@ export class HudScene extends Phaser.Scene {
     this.toastTimer?.remove(false);
     this.tweens.killTweensOf(this.toast);
     this.toast.setText(text).setAlpha(0);
+    const restY = this.touch ? 112 : GAME.HEIGHT-74;
+    this.toast.setY(reducedMotion() ? restY : restY+8);
 
     this.tweens.add({
       targets: this.toast,
       alpha: 1,
-      duration: 180,
+      y: restY,
+      duration: reducedMotion() ? 1 : 180,
       onComplete: () => {
         this.toastTimer = this.time.delayedCall(3200, () => {
           this.tweens.add({ targets: this.toast, alpha: 0, duration: 400 });

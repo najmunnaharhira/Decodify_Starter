@@ -56,6 +56,7 @@ export class GameScene extends Phaser.Scene {
   private sceneRun = 0;
   private nextGateHintAt = 0;
   private nextTrailAt = 0;
+  private wasGrounded = false;
   private tuning?: TuningPanel;
   /** Last-seen platform positions, so we can compute their per-frame motion. */
   private platformPrev = new Map<MovingPlatform, { x: number; y: number }>();
@@ -80,6 +81,7 @@ export class GameScene extends Phaser.Scene {
     this.sceneRun += 1;
     this.nextGateHintAt = 0;
     this.nextTrailAt = 0;
+    this.wasGrounded = false;
     gameState.startLevel(def.id);
     input.clearTransient();
 
@@ -144,6 +146,14 @@ export class GameScene extends Phaser.Scene {
 
     if (this.finished || this.dying) return;
 
+    const grounded = this.player.body.blocked.down || this.player.body.touching.down;
+    if (grounded && !this.wasGrounded && !reducedMotion()) {
+      for (let i=0;i<4;i++) {
+        const dust = this.add.circle(this.player.x+(i-1.5)*4,this.player.body.bottom-2,2,0xc5e5e5,0.45).setDepth(DEPTH.effects);
+        this.tweens.add({targets:dust,x:dust.x+(i-1.5)*13,y:dust.y-7,alpha:0,scale:1.7,duration:270,onComplete:()=>dust.destroy()});
+      }
+    }
+    this.wasGrounded = grounded;
     this.player.update(time, delta);
     this.carryRiders();
     if (!reducedMotion() && time >= this.nextTrailAt && Math.abs(this.player.body.velocity.x) > 170) {

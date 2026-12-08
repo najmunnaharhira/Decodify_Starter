@@ -20,6 +20,8 @@ jobs:
         env:
           VITE_AI_ENABLED: 'false'
       - run: npx playwright install --with-deps chromium
+      - name: Install video encoder
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Capture real keyboard-driven gameplay
         run: |
           npm run preview -- --port 4317 --strictPort > /tmp/decodify-preview.log 2>&1 &
@@ -27,6 +29,8 @@ jobs:
           timeout 150s node scripts/record-demo.mjs
           ffmpeg -y -i demo-output/decodify-gameplay.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart demo-output/decodify-gameplay.mp4
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 demo-output/decodify-gameplay.mp4
+          duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 demo-output/decodify-gameplay.mp4)
+          awk -v d="$duration" 'BEGIN { exit !(d > 0 && d <= 180) }'
       - uses: actions/upload-artifact@v4
         with:
           name: decodify-gameplay-video

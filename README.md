@@ -17,6 +17,8 @@ Two levels, three lives, coins, stompable enemies, springs, moving platforms, NP
 
 ## Code Catalysts update
 
+Atmosphere pass: procedural gradient skies, layered haze, distant city silhouettes, digital rain, mountain shading, landing dust, portal ground glow, animated mission progress and menu scan sweeps. All visuals are lightweight shapes; collision geometry remains unchanged. Demo recording now explicitly installs FFmpeg and checks the 180-second cap.
+
 Portal and audio polish: animated exit portals with visible OPEN/LOCKED status, Sentinel warning symbols and charge rings, and an original quiet ambient synth motif (existing mute control applies). Transition navigation forces outgoing fades and has a scene-clock fallback. Pages deployment now requires browser tests and rebuilds the offline-safe bundle afterward.
 
 Motion polish: scene fades, title reveal and scanline, animated level cards, drifting clouds and digital motes, player afterimages, boost rings, floating points and victory confetti. Cosmetic effects respect the OS reduced-motion preference where implemented, and never alter player collision bodies.

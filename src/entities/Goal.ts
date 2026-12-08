@@ -30,7 +30,9 @@ export class Goal extends Phaser.Physics.Arcade.Image {
       fontFamily: GAME.MONO, fontSize: '10px', color: '#7ef2d0', backgroundColor: '#101b2b',
       padding: { x: 4, y: 2 },
     }).setOrigin(0.5).setDepth(DEPTH.items + 1);
+    const groundGlow = scene.add.ellipse(x,this.y-2,66,10,0x7ef2d0,0.13).setDepth(DEPTH.items-3);
     if (!reducedMotion()) {
+      scene.tweens.add({targets:groundGlow,alpha:0.3,scaleX:1.15,duration:1100,yoyo:true,repeat:-1});
       scene.tweens.add({ targets: this.halo, scaleX: 0.65, alpha: 0.45, duration: 850, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     }
   }

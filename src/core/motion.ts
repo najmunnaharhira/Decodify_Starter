@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { DEPTH } from '@/config/game';
+import { DEPTH, GAME } from '@/config/game';
 
 export function reducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,7 +28,11 @@ export function sceneExit(scene: Phaser.Scene, key: string, data?: object): void
 }
 
 export function sceneEnter(scene: Phaser.Scene): void {
-  if (!reducedMotion()) scene.cameras.main.fadeIn(240, 7, 15, 27);
+  if (reducedMotion()) return;
+  scene.cameras.main.fadeIn(240, 7, 15, 27);
+  // A light scan sweep sits above menu art and never intercepts input.
+  const beam = scene.add.rectangle(-140, GAME.HEIGHT/2, 90, GAME.HEIGHT, 0x65dce9, 0.07).setDepth(DEPTH.overlay+2);
+  scene.tweens.add({targets:beam,x:GAME.WIDTH+140,duration:510,ease:'Cubic.easeOut',onComplete:()=>beam.destroy()});
 }
 
 export function floatText(scene: Phaser.Scene, x: number, y: number, text: string, color = '#fff4ad'): void {
