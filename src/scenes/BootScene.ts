@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { sound } from '@/systems/Sound';
 import { GAME, SCENES } from '@/config/game';
 import { loadTuningOverrides } from '@/config/physics';
 import { resolveTheme } from '@/config/theme';
@@ -81,7 +82,8 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
-    const theme = resolveTheme('meadow');
+    this.resetArmed = false;
+    const theme = resolveTheme('network');
     createBackground(this, theme, GAME.WIDTH);
 
     const centerX = GAME.WIDTH / 2;
@@ -99,7 +101,7 @@ export class TitleScene extends Phaser.Scene {
       .setShadow(0, 6, '#00000055', 12);
 
     this.add
-      .text(centerX, 214, 'a platformer starter kit', {
+      .text(centerX, 214, 'THE GLITCH PROTOCOL  /  RESTORE THE SIGNAL', {
         fontFamily: GAME.FONT,
         fontSize: '20px',
         color: '#eaf3ff',
@@ -118,7 +120,7 @@ export class TitleScene extends Phaser.Scene {
     });
 
     this.add
-      .text(centerX, 392, 'Press ENTER or tap to play', {
+      .text(centerX, 392, 'ENTER / TAP TO START', {
         fontFamily: GAME.FONT,
         fontSize: '24px',
         color: '#ffd166',
@@ -130,7 +132,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         centerX,
         444,
-        'A / D or ← →   move        SPACE   jump        ESC   pause        ~   tuning',
+        'A / D  MOVE     SPACE x2  AIR BOOST     ESC  PAUSE     M  SOUND',
         {
           fontFamily: GAME.MONO,
           fontSize: '13px',
@@ -140,7 +142,7 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.footer = this.add
-      .text(centerX, GAME.HEIGHT - 28, 'Workshop build 0.1   ·   R resets saved progress', {
+      .text(centerX, GAME.HEIGHT - 28, 'CODE CATALYSTS   ·   R resets saved progress', {
         fontFamily: GAME.MONO,
         fontSize: '12px',
         color: '#c9d6e8',
@@ -151,6 +153,7 @@ export class TitleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-SPACE', () => this.play());
     this.input.once('pointerdown', () => this.play());
     this.input.keyboard?.on('keydown-R', () => this.resetProgress());
+    this.input.keyboard?.on('keydown-M', () => { this.footer.setText(sound.toggle() ? 'SOUND OFF' : 'SOUND ON'); });
   }
 
   private play(): void {
@@ -163,7 +166,7 @@ export class TitleScene extends Phaser.Scene {
       this.footer.setText('Press R again to erase saved progress').setColor('#ffb4b4');
       this.time.delayedCall(2500, () => {
         this.resetArmed = false;
-        this.footer.setText('Workshop build 0.1   ·   R resets saved progress').setColor('#c9d6e8');
+        this.footer.setText('CODE CATALYSTS   ·   R resets saved progress').setColor('#c9d6e8');
       });
       return;
     }

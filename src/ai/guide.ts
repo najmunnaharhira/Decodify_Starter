@@ -1,4 +1,4 @@
-import { askJson } from './client';
+import { aiEnabled, askJson } from './client';
 
 export interface GuideContext {
   npc: string;
@@ -17,6 +17,7 @@ export function isGuideReply(value: unknown): value is string[] {
 }
 
 export async function requestGuide(context: GuideContext): Promise<string[] | null> {
+  if (!aiEnabled()) return null;
   return askJson<string[]>(
     JSON.stringify(context),
     isGuideReply,

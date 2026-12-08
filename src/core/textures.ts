@@ -26,6 +26,9 @@ export const TEX = {
   tileGrass: 'tile-grass',
   tileDirt: 'tile-dirt',
   tileOneway: 'tile-oneway',
+  cyberTop: 'cyber-top',
+  cyberBody: 'cyber-body',
+  sentinel: 'sentinel',
 } as const;
 
 /** The hero sheet is 8 frames of 32×32, laid out left to right. */
@@ -311,125 +314,52 @@ function drawWalker(ctx: Ctx): void {
 }
 
 function drawHero(ctx: Ctx): void {
-  const ink = '#241a12';
-  const body = '#f7a83c';
-  const bodyDark = '#d9842a';
-  const scarf = '#ef476f';
-  const shoe = '#2c2f3a';
-
-  const drawFrame = (index: number) => {
-    const ox = index * HERO_FRAME_SIZE;
-    ctx.save();
-    ctx.clearRect(ox, 0, 32, 32);
-
-    const isRun = index >= 1 && index <= 4;
-    const phase = isRun ? index - 1 : 0;
-    const bob = isRun && phase % 2 === 1 ? 1 : 0;
-    const hurt = index === 7;
-
-    let footA = 26;
-    let footB = 26;
-    let offA = -6;
-    let offB = 2;
-
-    if (isRun) {
-      const swing = [0, 2, 0, -2][phase] ?? 0;
-      const lift = [0, 1, 0, 1][phase] ?? 0;
-      offA = -6 + swing;
-      offB = 2 - swing;
-      footA = 26 - lift;
-      footB = 26 - (1 - lift);
-    } else if (index === 5) {
-      // jump: feet tucked
-      footA = 24;
-      footB = 24;
-      offA = -5;
-      offB = 1;
-    } else if (index === 6) {
-      // fall: feet spread
-      offA = -8;
-      offB = 4;
-    } else if (hurt) {
-      footA = 25;
-      footB = 25;
-      offA = -8;
-      offB = 4;
-    }
-
-    // shoes
-    ctx.fillStyle = shoe;
-    rounded(ctx, ox + 16 + offA, footA, 6, 4, 2);
-    ctx.fill();
-    rounded(ctx, ox + 16 + offB, footB, 6, 4, 2);
-    ctx.fill();
-
-    // body
-    ctx.fillStyle = body;
-    rounded(ctx, ox + 8, 7 + bob, 16, 20, 7);
-    ctx.fill();
-    ctx.fillStyle = bodyDark;
-    rounded(ctx, ox + 8, 21 + bob, 16, 6, 5);
-    ctx.fill();
-
-    // scarf
-    ctx.fillStyle = scarf;
-    rounded(ctx, ox + 8, 16 + bob, 16, 4, 2);
-    ctx.fill();
-    ctx.fillRect(ox + 21, 18 + bob, 5, 3);
-
-    // eyes
-    ctx.fillStyle = '#ffffff';
-    circle(ctx, ox + 13, 12.5 + bob, 2.9);
-    ctx.fill();
-    circle(ctx, ox + 20, 12.5 + bob, 2.9);
-    ctx.fill();
-
-    if (hurt) {
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 1.4;
-      [13, 20].forEach((x) => {
-        ctx.beginPath();
-        ctx.moveTo(ox + x - 1.6, 11 + bob);
-        ctx.lineTo(ox + x + 1.6, 14.2 + bob);
-        ctx.moveTo(ox + x + 1.6, 11 + bob);
-        ctx.lineTo(ox + x - 1.6, 14.2 + bob);
-        ctx.stroke();
-      });
-    } else {
-      ctx.fillStyle = ink;
-      circle(ctx, ox + 14, 13.2 + bob, 1.3);
-      ctx.fill();
-      circle(ctx, ox + 21, 13.2 + bob, 1.3);
-      ctx.fill();
-    }
-
-    // arms
-    ctx.fillStyle = body;
-    if (index === 5) {
-      rounded(ctx, ox + 5, 10 + bob, 4, 8, 2);
-      ctx.fill();
-    } else {
-      rounded(ctx, ox + 5, 15 + bob, 4, 7, 2);
-      ctx.fill();
-      rounded(ctx, ox + 23, 15 + bob, 4, 7, 2);
-      ctx.fill();
-    }
-
-    // outline
-    ctx.strokeStyle = 'rgba(36, 26, 18, 0.55)';
-    ctx.lineWidth = 1;
-    rounded(ctx, ox + 8, 7 + bob, 16, 20, 7);
-    ctx.stroke();
-
-    ctx.restore();
-  };
-
-  for (let i = 0; i < HERO_FRAME_COUNT; i++) drawFrame(i);
+  for (let i = 0; i < HERO_FRAME_COUNT; i++) {
+    const x = i * 32;
+    const run = i >= 1 && i <= 4;
+    const step = run ? [0, 2, 0, -2][i - 1] : 0;
+    const bob = run ? i % 2 : 0;
+    const f = (c: string, px: number, py: number, w: number, h: number) => {
+      ctx.fillStyle = c; ctx.fillRect(x + px, py, w, h);
+    };
+    ctx.clearRect(x,0,32,32);
+    f('#0c162a',6,5+bob,20,22);
+    f('#183852',8,4+bob,16,13);
+    f('#73e8ff',10,5+bob,12,2);
+    f('#244d70',7,8+bob,18,8);
+    f('#08152a',9,9+bob,14,6);
+    f(i===7?'#ff6b83':'#b9ffef',10,10+bob,11,3);
+    f('#36bdd9',10,18+bob,12,8);
+    f('#19283f',12,19+bob,8,6);
+    f('#fff2a1',14,20+bob,4,4);
+    f('#326080',4,i===5?11:17,4,8); f('#326080',24,17,4,8);
+    f('#183852',9+step,i===5?24:26,6,5); f('#183852',17-step,i===5?24:26,6,5);
+    f('#73e8ff',9+step,i===5?28:30,6,1); f('#73e8ff',17-step,i===5?28:30,6,1);
+  }
+}
+function drawCyberTile(ctx: Ctx, top: boolean): void {
+  ctx.fillStyle='#182941'; ctx.fillRect(0,0,32,32);
+  ctx.fillStyle='#243d58'; ctx.fillRect(2,2,28,28);
+  ctx.fillStyle='#101c30'; ctx.fillRect(5,9,22,20);
+  ctx.fillStyle='#3c6d84'; ctx.fillRect(6,13,14,2); ctx.fillRect(18,13,2,10); ctx.fillRect(18,22,8,2);
+  ctx.fillStyle='#79e5ed'; ctx.fillRect(5,12,3,3); ctx.fillRect(24,21,3,3);
+  if(top){ctx.fillStyle='#74efff';ctx.fillRect(0,0,32,3);ctx.fillStyle='#247b9c';ctx.fillRect(0,3,32,4);}
+}
+function drawSentinel(ctx: Ctx): void {
+  ctx.fillStyle='#21334b';ctx.fillRect(4,8,24,18);
+  ctx.fillStyle='#c1d7ed';ctx.fillRect(6,6,20,18);
+  ctx.fillStyle='#112139';ctx.fillRect(8,10,16,8);
+  ctx.fillStyle='#ffffff';ctx.fillRect(10,12,12,4);
+  ctx.fillStyle='#637b9c';ctx.fillRect(5,24,8,5);ctx.fillRect(19,24,8,5);
+  ctx.fillStyle='#b8d9ee';ctx.fillRect(8,28,4,3);ctx.fillRect(20,28,4,3);
 }
 
 /* ------------------------------------------------------------------- entry */
 
 export function createGameTextures(scene: Phaser.Scene): void {
+  makeCanvas(scene, TEX.cyberTop, 32, 32, ctx => drawCyberTile(ctx, true));
+  makeCanvas(scene, TEX.cyberBody, 32, 32, ctx => drawCyberTile(ctx, false));
+  makeCanvas(scene, TEX.sentinel, 32, 32, drawSentinel);
   makeCanvas(scene, TEX.tileDirt, 32, 32, drawDirt);
   makeCanvas(scene, TEX.tileGrass, 32, 32, drawGrassTop);
   makeCanvas(scene, TEX.tileOneway, 32, 32, drawOneway);
@@ -453,6 +383,7 @@ export function createGameTextures(scene: Phaser.Scene): void {
   addStripFrames(scene, TEX.hero, HERO_FRAME_COUNT, HERO_FRAME_SIZE);
 
   addStripFrames(scene, TEX.walker, 2, 32);
+  addStripFrames(scene, TEX.sentinel, 1, 32);
 }
 
 function addStripFrames(scene: Phaser.Scene, key: string, count: number, size: number): void {

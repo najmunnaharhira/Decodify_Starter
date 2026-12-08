@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { sound } from '@/systems/Sound';
 import { DEPTH } from '@/config/game';
 import { TUNING } from '@/config/physics';
 import { input } from '@/systems/InputManager';
@@ -38,6 +39,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   private jumpCutDone = true;
   private invulnUntil = 0;
   private facing = 1;
+  private airJumpAvailable = true;
 
   constructor(scene: Phaser.Scene, x: number, y: number, spec: PlayerSpec) {
     super(scene, x, y, spec.texture, spec.anims.idle[0] ?? 0);
@@ -49,7 +51,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     this.setDepth(DEPTH.player);
     this.body.setSize(spec.body.width, spec.body.height);
     this.body.setOffset(spec.body.offsetX, spec.body.offsetY);
-    this.body.setCollideWorldBounds(false);
+    this.body.setCollideWorldBounds(true);
     this.play(PLAYER_ANIM.idle);
   }
 
@@ -66,7 +68,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (this.dead) return;
 
     const dt = Math.min(delta, 40) / 1000;
-    const onGround = this.body.blocked.down;
+    const onGround = this.body.blocked.down || this.body.touching.down;
+    if (onGround) this.airJumpAvailable = true;
 
     // Terminal velocity is enforced here so the tuning panel can change it.
     this.body.setMaxVelocity(TUNING.maxRun * 2.2, TUNING.maxFall);
@@ -96,6 +99,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
         this.buffer = 0;
         this.coyote = 0;
         this.jumpCutDone = false;
+        sound.play('jump');
       } else if (this.tryAirJump()) {
         this.buffer = 0;
         this.jumpCutDone = false;
@@ -136,12 +140,17 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
    * See docs/CHALLENGES.md, challenge 8.
    */
   protected tryAirJump(): boolean {
-    return false;
+    if (!this.airJumpAvailable) return false;
+    this.airJumpAvailable = false;
+    this.body.setVelocityY(-470);
+    sound.play('boost');
+    return true;
   }
 
   springBounce(): void {
     this.body.setVelocityY(-TUNING.springVelocity);
-    this.jumpCutDone = false;
+    this.jumpCutDone = true;
+    this.airJumpAvailable = true;
   }
 
   /**

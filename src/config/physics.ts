@@ -27,13 +27,13 @@ export const TUNING = {
   maxRun: 265,
 
   /** Instant upward speed applied on jump, px/s. Height ≈ v² / (2·gravity). */
-  jumpVelocity: 650,
+  jumpVelocity: 690,
   /** Multiply upward velocity by this when jump is released early. */
   jumpCut: 0.45,
   /** Grace period after leaving a ledge where a jump still works, ms. */
-  coyoteMs: 110,
+  coyoteMs: 135,
   /** How early a jump press is remembered before landing, ms. */
-  jumpBufferMs: 130,
+  jumpBufferMs: 155,
 
   /** Upward speed after stomping an enemy, px/s. */
   stompBounce: 430,
@@ -98,7 +98,7 @@ export function loadTuningOverrides(): void {
     for (const key of TUNING_KEYS) {
       const value = stored[key];
       if (typeof value === 'number' && Number.isFinite(value)) {
-        TUNING[key] = value;
+        TUNING[key] = Math.min(TUNING_META[key].max, Math.max(TUNING_META[key].min, value));
       }
     }
   } catch {

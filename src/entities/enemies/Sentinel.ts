@@ -9,12 +9,11 @@ export class Sentinel extends Enemy {
   private until = 0;
 
   constructor(scene: GameScene, x: number, y: number) {
-    super(scene, x, y, TEX.walker, 0);
+    super(scene, x, y, TEX.sentinel);
     this.body.setSize(24, 26);
     this.body.setOffset(4, 6);
     this.points = 200;
     this.setTint(0x63e6f5);
-    this.play('walker-walk');
     scene.groups.enemies.add(this);
   }
 

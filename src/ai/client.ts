@@ -14,7 +14,7 @@
 
 const DEFAULT_BASE_URL = '/llm/v1';
 const DEFAULT_MODEL = 'auto';
-const REQUEST_TIMEOUT_MS = 25_000;
+const REQUEST_TIMEOUT_MS = 8_000;
 
 export interface AiConfig {
   baseUrl: string;
@@ -40,6 +40,10 @@ interface ChatCompletion {
 function env(key: string): string | undefined {
   const value: unknown = import.meta.env?.[key];
   return typeof value === 'string' && value.length > 0 ? value : undefined;
+}
+
+export function aiEnabled(): boolean {
+  return env('VITE_AI_ENABLED') === 'true';
 }
 
 export function aiConfig(): AiConfig {

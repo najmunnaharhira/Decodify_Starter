@@ -55,7 +55,7 @@ export class LevelManager {
     this.buildBodies();
     this.spawnObjects();
 
-    this.scene.physics.world.setBounds(0, 0, this.widthPx, this.heightPx);
+    this.scene.physics.world.setBounds(0, 0, this.widthPx, this.heightPx, true, true, true, false);
   }
 
   /** Tile coordinates -> centre of that tile, in pixels. */
@@ -90,8 +90,10 @@ export class LevelManager {
           case 'solid': {
             this.solidGrid.add(`${x},${y}`);
             const exposedTop = this.kindAt(x, y - 1) !== 'solid';
+            const cyber = this.def.theme === 'network' || this.def.theme === 'core';
+            const key = cyber ? (exposedTop ? TEX.cyberTop : TEX.cyberBody) : (exposedTop ? TEX.tileGrass : TEX.tileDirt);
             this.scene.add
-              .image(px, py, exposedTop ? TEX.tileGrass : TEX.tileDirt)
+              .image(px, py, key)
               .setTint(this.def.theme === 'network' ? 0x82d9ff : this.def.theme === 'core' ? 0xd9a3ff : 0xffffff)
               .setDepth(DEPTH.tiles);
             break;

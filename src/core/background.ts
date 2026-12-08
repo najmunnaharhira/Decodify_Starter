@@ -9,6 +9,24 @@ import type { Theme } from '@/types';
 export function createBackground(scene: Phaser.Scene, theme: Theme, widthPx: number): void {
   scene.cameras.main.setBackgroundColor(theme.sky);
 
+  if (theme.sky === 0x10172e || theme.sky === 0x1b102c) {
+    const sky = scene.add.graphics().setScrollFactor(0).setDepth(DEPTH.hills - 2);
+    for (let i = 0; i < 70; i++) {
+      sky.fillStyle(theme.accent, i % 3 === 0 ? 0.75 : 0.28);
+      sky.fillRect((i * 137 + 23) % GAME.WIDTH, (i * 71 + 14) % 330, 2, 2);
+    }
+    const skyline = scene.add.graphics().setScrollFactor(0.2).setDepth(DEPTH.hills + 2);
+    for (let x = -40; x < widthPx * 0.2 + GAME.WIDTH + 120; x += 74) {
+      const h = 80 + Math.abs((x * 13) % 170);
+      skyline.fillStyle(theme.hillFar, 1); skyline.fillRect(x, GAME.HEIGHT - h, 55, h);
+      skyline.fillStyle(theme.accent, 0.35); skyline.fillRect(x, GAME.HEIGHT - h, 55, 2);
+      for (let y = GAME.HEIGHT - h + 14; y < GAME.HEIGHT - 20; y += 17) {
+        skyline.fillRect(x + 12, y, 6, 4); skyline.fillRect(x + 34, y, 6, 4);
+      }
+    }
+    return;
+  }
+
   // Sun / moon, pinned to the camera.
   const sun = scene.add
     .graphics()
